@@ -1,0 +1,505 @@
+/* Bento Grid Layout using CSS Grid (custom 3-column system) */
+.bento-grid-custom {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 16.5rem; /* ~264px, optimized for vertical card layouts */
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  font-size: 1rem;
+  user-select: none;
+}
+
+/* Override wrap to give dashboard more breathing room on wide screens */
+.sistemas-wrap {
+  max-width: 1080px !important;
+}
+
+/* Tipografia Sans-serif Moderna para o título principal da seção */
+.sistemas-header .text-reveal {
+  font-family: Manrope, Inter, system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  font-style: normal !important;
+}
+
+/* Grid spans */
+.bento-col-1 { grid-column: span 1; }
+.bento-col-2 { grid-column: span 2; }
+.bento-col-3 { grid-column: span 3; }
+.bento-row-1 { grid-row: span 1; }
+.bento-row-2 { grid-row: span 2; }
+
+/* Responsive breakpoints for the grid */
+@media (max-width: 1023px) {
+  .bento-grid-custom {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: auto;
+  }
+  .bento-col-2, .bento-col-3 {
+    grid-column: span 2;
+  }
+  .bento-row-1, .bento-row-2 {
+    grid-row: span 1;
+  }
+  .magic-bento-card {
+    aspect-ratio: auto !important;
+    min-height: 280px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .bento-grid-custom {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  .bento-col-1, .bento-col-2, .bento-col-3 {
+    grid-column: span 1;
+  }
+  .magic-bento-card {
+    min-height: 260px !important;
+  }
+}
+
+/* Bento Card Style */
+.magic-bento-card {
+  --purple-primary: rgba(124, 92, 255, 1);
+  --purple-glow: rgba(124, 92, 255, 0.15);
+  --purple-border: rgba(124, 92, 255, 0.8);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --background-dark: #09090b;
+  --white: #ffffff;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: linear-gradient(145deg, #0d0d11, #050508);
+  box-shadow: 
+    inset 0 -20px 80px -20px rgba(255, 255, 255, 0.04),
+    0 8px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  --glow-x: 50%;
+  --glow-y: 50%;
+  --glow-intensity: 0;
+  --glow-radius: 260px;
+}
+
+.magic-bento-card:hover {
+  border-color: rgba(159, 234, 255, 0.25);
+  box-shadow: 
+    0 16px 40px -10px rgba(0, 0, 0, 0.7),
+    0 0 20px rgba(159, 234, 255, 0.08);
+}
+
+/* Vertical Layout split */
+.bento-card-vertical-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  height: 100%;
+}
+
+.bento-card-visual-top {
+  width: 100%;
+  height: 140px; /* fixed height for animations */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.005);
+  overflow: visible; /* let pulses glow */
+}
+
+.bento-card-body-bottom {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 24px 20px 24px;
+  position: relative;
+  pointer-events: none;
+}
+
+.bento-card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  pointer-events: none;
+}
+
+.bento-card-icon {
+  font-size: 1.5rem !important;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 !important;
+  transition: color 0.3s ease;
+}
+
+.magic-bento-card:hover .bento-card-icon {
+  color: var(--cyan);
+}
+
+.bento-card-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+
+.bento-card-description {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+  max-width: 100% !important;
+  pointer-events: none;
+}
+
+/* CTA Revealed Hover Link Group */
+.bento-card-cta-group {
+  margin-top: 14px;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover to reveal CTA on desktop */
+@media (min-width: 1024px) {
+  .magic-bento-card:hover .bento-card-cta-group {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* On hover, slide text content slightly up to make room for CTA */
+@media (min-width: 1024px) {
+  .bento-card-content-group {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .magic-bento-card:hover .bento-card-content-group {
+    transform: translateY(-16px);
+  }
+}
+
+/* Mobile responsive resets */
+@media (max-width: 1023px) {
+  .bento-card-body-bottom {
+    position: relative;
+    padding: 16px 20px 20px 20px;
+    margin-top: auto;
+  }
+  .bento-card-cta-group {
+    opacity: 1;
+    transform: none;
+  }
+  .bento-card-content-group {
+    transform: none !important;
+  }
+}
+
+/* CTA Button styling like shadcn button variant link */
+.bento-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cyan);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.bento-cta-link:hover {
+  color: var(--cyan-strong);
+}
+
+.bento-cta-arrow {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-cta-link:hover .bento-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Background elements containers styles */
+.bento-bg-container {
+  position: absolute;
+  top: 15px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+}
+
+/* Sincronia Background Animation Styles */
+.sincronia-flow-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sincronia-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 400px;
+  max-height: 130px;
+  overflow: visible;
+}
+
+.sincronia-flow-line {
+  stroke: rgba(255, 255, 255, 0.15); /* high contrast white with opacity */
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.sincronia-flow-line-active {
+  stroke: var(--cyan);
+  stroke-width: 2.2px;
+  fill: none;
+  stroke-dasharray: 18 110; /* double glowing pulses on loop */
+  animation: sincronia-flow-dash 5s infinite linear;
+}
+
+@keyframes sincronia-flow-dash {
+  0% { stroke-dashoffset: 256; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.sincronia-svg-label {
+  fill: rgba(255, 255, 255, 0.65); /* high contrast 65% opacity */
+  font-family: Manrope, Inter, system-ui, sans-serif;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.sincronia-node-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+
+.sincronia-node-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #09090b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sincronia-node-icon {
+  font-size: 1.1rem !important;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color 0.3s ease;
+}
+
+.sincronia-node-pulse {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cyan);
+  opacity: 0.15;
+  z-index: -1;
+  animation: node-pulse-wave 3s infinite ease-in-out;
+}
+
+.animate-delay-1 { animation-delay: 0.75s; }
+.animate-delay-2 { animation-delay: 1.5s; }
+.animate-delay-3 { animation-delay: 2.25s; }
+
+@keyframes node-pulse-wave {
+  0%, 100% { transform: scale(1); opacity: 0.05; }
+  50% { transform: scale(1.35); opacity: 0.18; }
+}
+
+.sincronia-node-wrapper:hover .sincronia-node-circle {
+  transform: scale(1.12);
+  border-color: var(--cyan);
+  box-shadow: 0 0 16px rgba(159, 234, 255, 0.35);
+}
+
+.sincronia-node-wrapper:hover .sincronia-node-icon {
+  color: var(--cyan);
+}
+
+/* Zero Papel Animation Styles (centered top) */
+.zero-papel-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.zero-papel-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 200px;
+  max-height: 130px;
+  overflow: visible;
+}
+
+/* Scanning Laser Animation */
+.scanning-laser {
+  animation: scan-move 3.2s infinite ease-in-out;
+}
+
+@keyframes scan-move {
+  0%, 100% { transform: translateY(0); opacity: 0.2; }
+  50% { transform: translateY(42px); opacity: 1; filter: drop-shadow(0 0 3px var(--cyan)); }
+}
+
+/* Rising digitize particles */
+.digitize-particle {
+  opacity: 0;
+  transform: translateY(0) scale(1);
+  animation: digitize-flow 3.2s infinite ease-in;
+}
+
+.dp-1 { animation-delay: 0.2s; animation-duration: 3s; }
+.dp-2 { animation-delay: 0.8s; animation-duration: 2.6s; }
+.dp-3 { animation-delay: 1.4s; animation-duration: 3.2s; }
+.dp-4 { animation-delay: 2s; animation-duration: 2.8s; }
+.dp-5 { animation-delay: 2.6s; animation-duration: 2.4s; }
+
+@keyframes digitize-flow {
+  0% {
+    opacity: 0;
+    transform: translateY(45px) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-15px) scale(1.4);
+  }
+}
+
+/* Mock Screen charts active animations */
+.mock-bar {
+  transform-origin: bottom;
+  animation: mock-bar-grow 2s infinite ease-in-out alternate;
+}
+
+.mb-1 { transform-origin: 70px 44px; animation-delay: 0.1s; }
+.mb-2 { transform-origin: 80px 44px; animation-delay: 0.5s; }
+.mb-3 { transform-origin: 90px 44px; animation-delay: 0.9s; }
+
+@keyframes mock-bar-grow {
+  0% { transform: scaleY(0.3); }
+  100% { transform: scaleY(1.1); }
+}
+
+.mock-check {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: mock-check-draw 3.2s infinite ease-in-out;
+}
+
+@keyframes mock-check-draw {
+  0%, 25% { stroke-dashoffset: 40; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+/* Border glow mask effect */
+.magic-bento-card--border-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: radial-gradient(
+    var(--glow-radius) circle at var(--glow-x) var(--glow-y),
+    rgba(159, 234, 255, calc(var(--glow-intensity) * 0.5)) 0%,
+    rgba(159, 234, 255, calc(var(--glow-intensity) * 0.15)) 40%,
+    transparent 70%
+  );
+  border-radius: inherit;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.magic-bento-card--border-glow:hover::after {
+  opacity: 1;
+}
+
+.particle-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.particle::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: rgba(159, 234, 255, 0.1);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.global-spotlight {
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  z-index: 200 !important;
+  pointer-events: none;
+}
+
+.bento-section {
+  position: relative;
+  user-select: none;
+}

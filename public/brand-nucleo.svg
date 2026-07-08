@@ -1,0 +1,18 @@
+<svg width="320" height="72" viewBox="0 0 320 72" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Núcleo Digital</title>
+  <desc id="desc">Marca Núcleo Digital com símbolo de terminal e tipografia minimalista.</desc>
+  <defs>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="2" y="10" width="52" height="52" rx="16" fill="#171717" stroke="rgba(255,255,255,.18)"/>
+  <path d="M19 27.5L30 36L19 44.5" stroke="#A8ECFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M35.5 43H44" stroke="#A8ECFF" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+  <text x="70" y="36" fill="#F8F8F8" font-family="Manrope, Inter, Arial, sans-serif" font-size="29" font-weight="800" letter-spacing="1.2">NÚCLEO</text>
+  <text x="72" y="60" fill="#EDEDED" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="700" letter-spacing="7.2">DIGITAL</text>
+</svg>
