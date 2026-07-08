@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Iphone } from "./Iphone";
 import { Plasma } from "./Plasma";
 
-const SHOWCASE_VIDEO = "/iphone-showcase.mp4";
+const SHOWCASE_VIDEO = `${import.meta.env.BASE_URL}iphone-showcase.mp4`;
 
 export function PhoneShowcase() {
   const hostRef = useRef<HTMLDivElement | null>(null);
