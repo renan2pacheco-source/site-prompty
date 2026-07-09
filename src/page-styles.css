@@ -1671,22 +1671,165 @@
   padding: clamp(18px, 3vw, 34px) 0 0;
 }
 
+/* ============================================================
+   Operação Integrada — Hub radial (dashboard no centro)
+   ============================================================ */
+
 .beam-demo {
   position: relative;
   z-index: 1;
-  display: flex;
-  min-height: clamp(360px, 42vw, 500px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 1fr auto 1fr;
+  place-items: center;
+  min-height: clamp(400px, 48vw, 580px);
   width: min(100%, 860px);
   margin: 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(56px, 10vw, 130px);
-  padding: clamp(28px, 5vw, 56px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 18px;
-  background: rgba(8, 8, 10, 0.58);
-  box-shadow: 0 24px 70px -54px rgba(255, 255, 255, 0.45);
+  padding: clamp(32px, 5vw, 60px);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 50%, rgba(156, 64, 255, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 50% 50%, rgba(255, 170, 64, 0.06) 0%, transparent 65%),
+    rgba(8, 8, 10, 0.55);
+  box-shadow:
+    0 0 80px -30px rgba(156, 64, 255, 0.2),
+    0 0 60px -40px rgba(255, 170, 64, 0.15),
+    0 30px 60px -30px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
   overflow: hidden;
+  isolation: isolate;
+}
+
+/* subtle animated border gradient */
+.beam-demo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: 24px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(156, 64, 255, 0.25) 25%,
+    rgba(255, 170, 64, 0.20) 50%,
+    rgba(156, 64, 255, 0.25) 75%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  background-size: 200% 200%;
+  animation: beam-border-shift 8s ease-in-out infinite alternate;
+}
+
+@keyframes beam-border-shift {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+/* Outer icon circles — positioned by grid */
+.beam-outer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 6vw, 64px);
+  height: clamp(48px, 6vw, 64px);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.13);
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 12px 28px -16px rgba(255, 255, 255, 0.3);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.beam-outer:hover {
+  transform: scale(1.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 0 20px -6px rgba(255, 255, 255, 0.15),
+    0 12px 28px -16px rgba(255, 255, 255, 0.4);
+}
+
+.beam-outer svg {
+  width: 50%;
+  height: 50%;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Grid placement */
+.beam-outer--tl { grid-column: 1; grid-row: 1; }
+.beam-outer--tr { grid-column: 3; grid-row: 1; }
+.beam-outer--bl { grid-column: 1; grid-row: 3; }
+.beam-outer--br { grid-column: 3; grid-row: 3; }
+
+/* Center — Dashboard icon (bigger, glowing) */
+.beam-center {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  grid-column: 2;
+  grid-row: 2;
+  width: clamp(76px, 10vw, 100px);
+  height: clamp(76px, 10vw, 100px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(156, 64, 255, 0.25), rgba(255, 170, 64, 0.15));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow:
+    0 0 40px -12px rgba(156, 64, 255, 0.4),
+    0 0 80px -20px rgba(255, 170, 64, 0.2),
+    0 0 0 2px rgba(255, 255, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.beam-center:hover {
+  transform: scale(1.06);
+  box-shadow:
+    0 0 60px -8px rgba(156, 64, 255, 0.5),
+    0 0 100px -16px rgba(255, 170, 64, 0.3),
+    0 0 0 2px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.beam-center svg {
+  width: 48%;
+  height: 48%;
+  color: #fff;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.2));
+}
+
+/* Label below each outer icon — hidden by default, shown on hover */
+.beam-outer::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: Manrope, Inter, system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.beam-outer:hover::after {
+  opacity: 1;
 }
 
 .animated-beam {
@@ -1698,62 +1841,37 @@
   transform: translateZ(0);
 }
 
-.beam-column {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(28px, 5vw, 48px);
-  align-items: center;
-  justify-content: center;
-}
-
-.beam-circle {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: clamp(52px, 7vw, 68px);
-  height: clamp(52px, 7vw, 68px);
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: #ffffff;
-  color: #fff;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.04),
-    0 18px 34px -24px rgba(255, 255, 255, 0.8);
-}
-
-.beam-circle svg {
-  width: 52%;
-  height: 52%;
-  color: #111111;
-}
-
-.beam-circle--main {
-  width: clamp(68px, 8vw, 86px);
-  height: clamp(68px, 8vw, 86px);
-}
-
+/* Responsivo */
 @media (max-width: 720px) {
   .beam-demo {
-    min-height: 360px;
-    gap: 44px;
-    padding: 28px 22px;
+    min-height: 380px;
+    padding: 24px 16px;
   }
-  .beam-column {
-    gap: 30px;
+  .beam-outer {
+    width: clamp(40px, 8vw, 52px);
+    height: clamp(40px, 8vw, 52px);
+  }
+  .beam-center {
+    width: clamp(64px, 12vw, 80px);
+    height: clamp(64px, 12vw, 80px);
+  }
+  .beam-outer::after {
+    font-size: 0.55rem;
   }
 }
 
 @media (max-width: 420px) {
   .beam-demo {
     min-height: 320px;
-    gap: 30px;
-    padding: 22px 14px;
+    padding: 16px 10px;
   }
-  .beam-column {
-    gap: 24px;
+  .beam-outer {
+    width: 36px;
+    height: 36px;
+  }
+  .beam-center {
+    width: 56px;
+    height: 56px;
   }
 }
 
