@@ -10,8 +10,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Sora:wght@500;600;700;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var path = params.get("p");
+        if (!path) return;
+
+        var base = "/site-2-nucleo/";
+        var query = params.get("q");
+        var hash = params.get("h");
+        var destination = base + path.replace(/^\//, "");
+        if (query) destination += "?" + query;
+        if (hash) destination += "#" + hash;
+        window.history.replaceState(null, "", destination);
+      })();
+    </script>
     <div id="root"></div>
-    <link rel="preload" as="image" href="/social-feed/strategy.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/site-2-nucleo/social-feed/strategy.webp" type="image/webp" />
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

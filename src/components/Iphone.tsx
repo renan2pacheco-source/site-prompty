@@ -1,4 +1,4 @@
-import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { useId, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
 
 const PHONE_WIDTH = 433;
 const PHONE_HEIGHT = 882;
@@ -27,6 +27,7 @@ export interface IphoneProps extends HTMLAttributes<HTMLDivElement> {
 export function Iphone({ src, videoSrc, videoAutoPlay = true, className = "", style, overlay, ...props }: IphoneProps) {
   const hasVideo = Boolean(videoSrc);
   const hasMedia = hasVideo || Boolean(src);
+  const maskId = useId().replace(/:/g, "");
   const screenStyle: CSSProperties = {
     left: `${LEFT_PCT}%`,
     top: `${TOP_PCT}%`,
@@ -62,7 +63,7 @@ export function Iphone({ src, videoSrc, videoAutoPlay = true, className = "", st
       )}
 
       <svg viewBox={`0 0 ${PHONE_WIDTH} ${PHONE_HEIGHT}`} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <g mask={hasMedia || overlay ? "url(#screenPunch)" : undefined}>
+        <g mask={hasMedia || overlay ? `url(#${maskId})` : undefined}>
           <path d="M2 73C2 32.6832 34.6832 0 75 0H357C397.317 0 430 32.6832 430 73V809C430 849.317 397.317 882 357 882H75C34.6832 882 2 849.317 2 809V73Z" fill="#404040" />
           <path d="M0 171C0 170.448 0.447715 170 1 170H3V204H1C0.447715 204 0 203.552 0 203V171Z" fill="#404040" />
           <path d="M1 234C1 233.448 1.44772 233 2 233H3.5V300H2C1.44772 300 1 299.552 1 299V234Z" fill="#404040" />
@@ -72,13 +73,13 @@ export function Iphone({ src, videoSrc, videoAutoPlay = true, className = "", st
         </g>
 
         <path opacity="0.5" d="M174 5H258V5.5C258 6.60457 257.105 7.5 256 7.5H176C174.895 7.5 174 6.60457 174 5.5V5Z" fill="#404040" />
-        <path d={`M${SCREEN_X} 75C${SCREEN_X} 44.2101 46.2101 ${SCREEN_Y} 77 ${SCREEN_Y}H355C385.79 ${SCREEN_Y} 410.75 44.2101 410.75 75V807C410.75 837.79 385.79 862.75 355 862.75H77C46.2101 862.75 ${SCREEN_X} 837.79 ${SCREEN_X} 807V75Z`} fill="#404040" stroke="#404040" strokeWidth="0.5" mask={hasMedia || overlay ? "url(#screenPunch)" : undefined} />
+        <path d={`M${SCREEN_X} 75C${SCREEN_X} 44.2101 46.2101 ${SCREEN_Y} 77 ${SCREEN_Y}H355C385.79 ${SCREEN_Y} 410.75 44.2101 410.75 75V807C410.75 837.79 385.79 862.75 355 862.75H77C46.2101 862.75 ${SCREEN_X} 837.79 ${SCREEN_X} 807V75Z`} fill="#404040" stroke="#404040" strokeWidth="0.5" mask={hasMedia || overlay ? `url(#${maskId})` : undefined} />
         <path d="M154 48.5C154 38.2827 162.283 30 172.5 30H259.5C269.717 30 278 38.2827 278 48.5C278 58.7173 269.717 67 259.5 67H172.5C162.283 67 154 58.7173 154 48.5Z" fill="#191919" />
         <path d="M249 48.5C249 42.701 253.701 38 259.5 38C265.299 38 270 42.701 270 48.5C270 54.299 265.299 59 259.5 59C253.701 59 249 54.299 249 48.5Z" fill="#191919" />
         <path d="M254 48.5C254 45.4624 256.462 43 259.5 43C262.538 43 265 45.4624 265 48.5C265 51.5376 262.538 54 259.5 54C256.462 54 254 51.5376 254 48.5Z" fill="#404040" />
 
         <defs>
-          <mask id="screenPunch" maskUnits="userSpaceOnUse">
+          <mask id={maskId} maskUnits="userSpaceOnUse">
             <rect x="0" y="0" width={PHONE_WIDTH} height={PHONE_HEIGHT} fill="white" />
             <rect x={SCREEN_X} y={SCREEN_Y} width={SCREEN_WIDTH} height={SCREEN_HEIGHT} rx={SCREEN_RADIUS} ry={SCREEN_RADIUS} fill="black" />
           </mask>

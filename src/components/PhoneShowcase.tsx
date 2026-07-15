@@ -71,7 +71,7 @@ export function PhoneShowcase() {
   }, [videoSrc, shouldAutoplay]);
 
   return (
-    <div ref={hostRef} className="home-iphone-wrap" aria-label="Vídeo promocional de produto premium em iPhone">
+    <div ref={hostRef} className="home-iphone-wrap" role="group" aria-label="Vídeo promocional de produto premium em iPhone">
       <Plasma color="#7c5cff" opacity={0.55} scale={1.4} mouseInteractive={false} className="home-iphone-plasma" />
       <div className="home-iphone-glow" aria-hidden="true" />
       <Iphone className="home-iphone" videoSrc={videoSrc} videoAutoPlay={shouldAutoplay} />

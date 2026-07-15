@@ -35,7 +35,7 @@ export function SocialIconButton({
       className="tooltip-container"
       href={href}
       target={external ? "_blank" : undefined}
-      rel={external ? "noreferrer" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       aria-label={`${label}: ${tooltipHandle}`}
       style={{ "--brand-color": BRAND_COLORS[brand] } as React.CSSProperties}
     >

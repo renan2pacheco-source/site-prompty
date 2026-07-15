@@ -80,10 +80,9 @@
 .plasma-stage {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  overflow: hidden;
+  z-index: 0;
+  overflow: visible;
   border-radius: inherit;
-  contain: strict;
   background:
     radial-gradient(circle at 34% 32%, color-mix(in srgb, var(--plasma-color, #7c5cff) 64%, transparent), transparent 36%),
     radial-gradient(circle at 70% 68%, rgba(159, 234, 255, .22), transparent 42%);
@@ -91,13 +90,46 @@
   opacity: var(--plasma-opacity, .45);
   transform: scale(var(--plasma-scale, 1));
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
-.plasma-stage canvas {
+.plasma-stage::before,
+.plasma-stage::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
+  inset: -16% -10%;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 24% 42%, color-mix(in srgb, var(--plasma-color, #7c5cff) 86%, white 10%), transparent 34%),
+    radial-gradient(circle at 76% 28%, rgba(159, 234, 255, .42), transparent 32%),
+    radial-gradient(circle at 54% 78%, rgba(124, 92, 255, .34), transparent 38%);
+  animation: plasma-drift var(--plasma-duration, 24s) var(--plasma-timing, linear) var(--plasma-iteration, infinite);
+  animation-direction: var(--plasma-direction, normal);
+}
+
+.plasma-stage::after {
+  inset: -22% -14%;
+  opacity: .7;
+  mix-blend-mode: screen;
+  transform: rotate(28deg) scale(1.08);
+  animation-name: plasma-drift-alt;
+}
+
+@keyframes plasma-drift {
+  0% { transform: translate3d(-4%, -3%, 0) rotate(0deg) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) rotate(18deg) scale(1.08); }
+  100% { transform: translate3d(-4%, -3%, 0) rotate(360deg) scale(1); }
+}
+
+@keyframes plasma-drift-alt {
+  0% { transform: translate3d(3%, 4%, 0) rotate(28deg) scale(1.08); }
+  50% { transform: translate3d(-5%, -2%, 0) rotate(198deg) scale(1.16); }
+  100% { transform: translate3d(3%, 4%, 0) rotate(388deg) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plasma-stage::before,
+  .plasma-stage::after {
+    animation: none;
+  }
 }

@@ -33,7 +33,7 @@ export function InvestimentoPage() {
       <section className="page-hero" data-reveal>
         <p className="section-label">Investimento</p>
         <h1>Três formas de trabalharmos juntos.</h1>
-        <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.4} highlightWords={["presença", "operação"]}>
+        <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.35} highlightWords={["presença", "operação"]}>
           {`O plano do meio é onde a maioria das marcas entra — começa com presença clara, vai até a operação rodando.`}
         </TextAnimate>
       </section>
@@ -48,7 +48,7 @@ export function InvestimentoPage() {
                 {plan.featured ? <div className="tag">Mais escolhido</div> : null}
                 <h3>{plan.name}</h3>
                 <div className="price">{plan.price}</div>
-                <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.4}>
+                <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.35}>
                   {plan.description}
                 </TextAnimate>
                 <ul className="features">
@@ -66,7 +66,7 @@ export function InvestimentoPage() {
               {`Quer entender qual plano combina com a sua operação?`}
             </TextAnimate>
           </p>
-          <a className="btn btn-primary" href="https://wa.me/5569992114236" target="_blank" rel="noreferrer">Conversar com a Núcleo</a>
+          <a className="btn btn-primary" href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">Conversar com a Núcleo</a>
         </div>
       </section>
     </div>

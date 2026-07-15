@@ -9,17 +9,17 @@ export function ContatoPage() {
       <section className="page-hero contact-hero" data-reveal>
         <p className="section-label">Contato</p>
         <h1>Vamos entender juntos onde sua marca quer chegar.</h1>
-        <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.4} highlightWords={["ouvir", "caminhar"]}>
+        <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.35} highlightWords={["ouvir", "caminhar"]}>
           {`A primeira conversa é só para ouvir — sem proposta pronta, sem empurra. Vemos o cenário, você vê se faz sentido caminhar junto.`}
         </TextAnimate>
         <div className="hero-actions">
-          <a className="btn btn-primary" href="https://wa.me/5569992114236" target="_blank" rel="noreferrer">Chamar no WhatsApp</a>
+          <a className="btn btn-primary" href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
           <a className="btn btn-secondary" href="mailto:renan20305@gmail.com">Enviar email</a>
         </div>
       </section>
       <section className="contact-grid" data-reveal>
         <a className="liquid-glass" href="mailto:renan20305@gmail.com">renan20305@gmail.com</a>
-        <a className="liquid-glass" href="https://instagram.com/nucleo_digit4l" target="_blank" rel="noreferrer">@nucleo_digit4l</a>
+        <a className="liquid-glass" href="https://instagram.com/nucleo_digit4l" target="_blank" rel="noopener noreferrer">@nucleo_digit4l</a>
         <a className="liquid-glass" href="tel:+5569992114236">+55 (69) 99211-4236</a>
       </section>
     </div>

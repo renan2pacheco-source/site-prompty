@@ -1,9 +1,9 @@
-import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  AnimatePresence,
   motion,
   type Variants,
   type MotionProps,
+  useReducedMotion,
 } from "framer-motion";
 
 type AnimationType = "text" | "word" | "character" | "line";
@@ -52,6 +52,10 @@ interface TextAnimateProps
   accessible?: boolean;
   highlightWords?: string[];
   highlightClassName?: string;
+  // Reason: `static` pula motion/variants/IO e renderiza o texto
+  // direto. Usado no hero (que precisa estar visível no primeiro
+  // paint) e em qualquer lugar onde a animação não é desejada.
+  static?: boolean;
 }
 
 const staggerTimings: Record<AnimationType, number> = {
@@ -182,7 +186,7 @@ const defaultItemAnimationVariants: Record<AnimationVariant, { container: Varian
 
 const TextAnimateBase = ({
   children,
-  delay = 0,
+  delay = 0.4,
   duration = 0.35,
   variants,
   className,
@@ -195,15 +199,24 @@ const TextAnimateBase = ({
   accessible = true,
   highlightWords,
   highlightClassName = "destaque",
+  static: isStatic = false,
   ...props
 }: TextAnimateProps) => {
   const MotionComponent = motionElements[Component] ?? motion.p;
   const rootRef = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(!startOnView);
+  const prefersReducedMotion = useReducedMotion();
 
-  // Reason: previne flicker no mobile quando a seção está visível
-  // antes do IntersectionObserver conectar. Fallback se IO não existir.
-  useEffect(() => {
+  // Reason: useLayoutEffect + check inicial síncrono para que o
+  // primeiro paint já tenha o estado correto. Antes, o useEffect
+  // rodava DEPOIS do paint (texto invisível), e o IO demorava ~1s
+  // pra entregar o callback no headless/Suspense. Resultado: hero
+  // aparecia "saltado" sem o reveal.
+  useLayoutEffect(() => {
+    if (prefersReducedMotion) {
+      setInView(true);
+      return;
+    }
     if (!startOnView) {
       setInView(true);
       return;
@@ -213,6 +226,16 @@ const TextAnimateBase = ({
     if (typeof IntersectionObserver === "undefined") {
       setInView(true);
       return;
+    }
+    // Check síncrono antes do paint: se já está no viewport,
+    // marca como visível sem esperar o callback do IO.
+    const rect = node.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const vw = window.innerWidth || document.documentElement.clientWidth;
+    const alreadyVisible = rect.bottom > 0 && rect.right > 0 && rect.top < vh && rect.left < vw;
+    if (alreadyVisible) {
+      setInView(true);
+      if (once) return;
     }
     const observer = new IntersectionObserver(
       (entries) => {
@@ -225,11 +248,11 @@ const TextAnimateBase = ({
           }
         });
       },
-      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px 0px 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [once, startOnView]);
+  }, [once, prefersReducedMotion, startOnView]);
 
   const segments = useMemo(() => {
     const split = (text: string): string[] => {
@@ -315,14 +338,15 @@ const TextAnimateBase = ({
 
   const itemVariants: Variants = variants ?? defaultItemAnimationVariants[animation].item;
 
-  return (
-    <AnimatePresence mode="popLayout" initial={false}>
-      <MotionComponent
-        ref={rootRef as never}
-        key={`${by}:${segmentKey}`}
-        variants={containerVariants}
-        initial="hidden"
-        animate={inView ? "show" : "hidden"}
+  // Reason: modo `static` renderiza os segmentos como `<span>`s
+  // normais (sem motion, sem variants, sem IO). Mantém `highlightWords`
+  // e o mesmo `className`/`sr-only` para não mudar o visual/a11y.
+  if (isStatic || prefersReducedMotion) {
+    // Reason: tipagem permissiva para o tag HTML arbitrário.
+    // Usar o mesmo padrão do `motionElements` acima.
+    const StaticTag = motionElements[Component] as unknown as React.ElementType;
+    return (
+      <StaticTag
         className={[
           "text-animate",
           by === "line" ? "text-animate--line" : "",
@@ -333,9 +357,8 @@ const TextAnimateBase = ({
       >
         {accessible ? <span className="sr-only">{children}</span> : null}
         {segments.map((segment, i) => (
-          <motion.span
+          <span
             key={`${by}-${i}-${segment.text.length}-${segment.highlight ? "h" : "n"}`}
-            variants={itemVariants}
             className={[
               "text-animate-segment",
               by === "line" ? "text-animate-segment--line" : "",
@@ -348,10 +371,47 @@ const TextAnimateBase = ({
             ) : (
               segment.text
             )}
-          </motion.span>
+          </span>
         ))}
-      </MotionComponent>
-    </AnimatePresence>
+      </StaticTag>
+    );
+  }
+
+  return (
+    <MotionComponent
+      ref={rootRef as never}
+      key={`${by}:${segmentKey}`}
+      variants={containerVariants}
+      initial="hidden"
+      animate={inView ? "show" : "hidden"}
+      className={[
+        "text-animate",
+        by === "line" ? "text-animate--line" : "",
+        className ?? "",
+      ].filter(Boolean).join(" ")}
+      aria-label={accessible ? children : undefined}
+      {...props}
+    >
+      {accessible ? <span className="sr-only">{children}</span> : null}
+      {segments.map((segment, i) => (
+        <motion.span
+          key={`${by}-${i}-${segment.text.length}-${segment.highlight ? "h" : "n"}`}
+          variants={itemVariants}
+          className={[
+            "text-animate-segment",
+            by === "line" ? "text-animate-segment--line" : "",
+            segmentClassName ?? "",
+          ].filter(Boolean).join(" ")}
+          aria-hidden={accessible ? true : undefined}
+        >
+          {segment.highlight ? (
+            <span className={highlightClassName}>{segment.text}</span>
+          ) : (
+            segment.text
+          )}
+        </motion.span>
+      ))}
+    </MotionComponent>
   );
 };
 

@@ -43,20 +43,39 @@ export function ProcessTimeline({ steps }: ProcessTimelineProps) {
   return (
     <div className="process-timeline">
       <div className="process-track" ref={trackRef}>
+        {/* Linha horizontal para Desktop/Tablet */}
         <svg
-          className="process-track-line"
+          className="process-track-line process-track-line--horizontal"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          {/* trilha de fundo (sempre visível, cor suave) */}
           <line x1="0" y1="50" x2="100" y2="50" className="process-track-line-bg" />
-          {/* linha principal que desenha */}
           <motion.line
             x1="0"
             y1="50"
             x2="100"
             y2="50"
+            className="process-track-line-fill"
+            initial={{ pathLength: reduced ? 1 : 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ duration: lineDuration, ease: "easeInOut", delay: lineDelay }}
+          />
+        </svg>
+        {/* Linha vertical para Mobile */}
+        <svg
+          className="process-track-line process-track-line--vertical"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <line x1="50" y1="0" x2="50" y2="100" className="process-track-line-bg" />
+          <motion.line
+            x1="50"
+            y1="0"
+            x2="50"
+            y2="100"
             className="process-track-line-fill"
             initial={{ pathLength: reduced ? 1 : 0 }}
             whileInView={{ pathLength: 1 }}

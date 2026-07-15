@@ -23,8 +23,8 @@ export function SolucoesPage() {
           as="p"
           by="word"
           animation="fadeIn"
-          delay={0.5}
-          duration={0.4}
+          delay={0.4}
+          duration={0.35}
           highlightWords={["clareza", "digital", "focar"]}
         >
           {`Da clareza da marca até o que acontece depois que o lead chega — assumimos o lado digital para você focar no seu.`}

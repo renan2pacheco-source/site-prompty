@@ -21,7 +21,7 @@ export function SiteHeader() {
               </NavLink>
             ))}
           </nav>
-          <a href="https://wa.me/5569992114236" target="_blank" rel="noreferrer" className="btn btn-header-cta">
+          <a href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer" className="btn btn-header-cta">
             Falar com Especialista
           </a>
         </div>

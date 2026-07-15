@@ -19,9 +19,11 @@ export function GradientBackground({ className, style }: GradientBackgroundProps
       style={{
         position: "absolute",
         inset: 0,
-        zIndex: -1,
+        zIndex: 0,
+        pointerEvents: "none",
         ...style,
       }}
+      aria-hidden="true"
     >
       <GrainGradient
         style={{ height: "100%", width: "100%" }}

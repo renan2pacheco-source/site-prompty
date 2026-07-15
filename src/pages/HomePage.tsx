@@ -9,8 +9,8 @@ import { RainbowButton } from "../components/RainbowButton";
 import { ScrollyCaseShowcase } from "../components/ScrollyCaseShowcase";
 import { ShimmerButton } from "../components/ShimmerButton";
 import { SistemasEmProducao } from "../components/SistemasEmProducao";
+import { SplitText } from "../components/SplitText";
 import { TextAnimate } from "../components/TextAnimate";
-import { TextReveal } from "../components/TextReveal";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 const BASE = import.meta.env.BASE_URL;
@@ -137,12 +137,14 @@ export function HomePage() {
       <section className="hero hero-fade" id="hero">
         <GradientBackground />
         <div className="hero-shade" aria-hidden="true" />
-        <div className="container hero-content" data-reveal>
+        <div className="container hero-content">
           <p className="hero-kicker">Assessoria de tecnologia para empresas e clínicas premium.</p>
-          <h1>
-            Construímos a base para que sua empresa seja <span className="destaque">vista</span> e
-            tenha <span className="destaque">autoridade</span> no mercado digital.
-          </h1>
+          <SplitText
+            tag="h1"
+            text="Construímos a base para que sua empresa seja vista e tenha autoridade no mercado digital."
+            highlightWords={["vista", "autoridade"]}
+            static
+          />
           <TextAnimate
             as="p"
             by="word"
@@ -151,32 +153,42 @@ export function HomePage() {
             duration={0.5}
             className="hero-copy"
             highlightWords={["presença", "operação"]}
+            static
           >
             {`Atuamos como um consultor de negócios, do nosso lado do balcão. Cuidamos de presença, dados e operação para que sua marca seja encontrada, entendida e fechada por quem está pronto para comprar.`}
           </TextAnimate>
           <div className="hero-actions">
-            <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noreferrer">
+            <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">
               Agendar diagnóstico
             </RainbowButton>
-            <ShimmerButton href="/investimento">Ver planos</ShimmerButton>
+            <ShimmerButton href={`${BASE}investimento`}>Ver planos</ShimmerButton>
           </div>
         </div>
       </section>
 
-      <section className="snap-block is-left home-impact" data-reveal>
+      <section className="snap-block is-left home-impact">
         <div className="container snap-grid">
           <div className="snap-copy">
             <p className="section-label">No mercado atual</p>
-            <TextReveal>
-              A maioria das marcas não perde cliente por falta de qualidade — perde por falta de clareza.
-            </TextReveal>
+            <TextAnimate
+              as="h2"
+              by="word"
+              animation="fadeIn"
+              delay={0}
+              duration={0.35}
+              startOnView
+              className="snap-title"
+            >
+              {`A maioria das marcas não perde cliente por falta de qualidade — perde por falta de clareza.`}
+            </TextAnimate>
           </div>
           <TextAnimate
             as="p"
             by="word"
             animation="fadeIn"
-            delay={0.6}
-            duration={0.4}
+            delay={0.3}
+            duration={0.35}
+            startOnView
             className="snap-aside"
             highlightWords={["compara", "confiança", "nem", "começa"]}
           >
@@ -185,22 +197,31 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="snap-block portfolio-section" data-reveal>
+      <section className="snap-block portfolio-section">
         <div className="container portfolio-wrap">
           <div className="portfolio-head">
             <p className="section-label">Portfólio</p>
-            <TextReveal>
-              Selected works para marcas que precisam parecer tão fortes quanto são.
-            </TextReveal>
+            <TextAnimate
+              as="h2"
+              by="word"
+              animation="fadeIn"
+              delay={0}
+              duration={0.35}
+              startOnView
+              className="snap-title"
+            >
+              {`Projetos que fazem a marca ser percebida com a força que ela já tem.`}
+            </TextAnimate>
             <TextAnimate
               as="p"
               by="word"
               animation="fadeIn"
-              delay={0.4}
-              duration={0.4}
-              highlightWords={["posicionamento", "experiência", "conversão"]}
+              delay={0.3}
+              duration={0.35}
+              startOnView
+              highlightWords={["clareza", "confiança", "conversa"]}
             >
-              {`Projetos conceituais com foco em posicionamento, experiência e conversão — do primeiro impacto visual até o caminho que leva o cliente para a conversa certa.`}
+              {`Cada tela organiza clareza, confiança e intenção para que o cliente entenda valor antes mesmo da primeira conversa.`}
             </TextAnimate>
           </div>
 
@@ -210,8 +231,9 @@ export function HomePage() {
                 className={`portfolio-card portfolio-card--${index + 1} portfolio-card--${item.tone}`}
                 key={item.id}
                 style={{ "--portfolio-accent": item.accent } as CSSProperties}
+                data-reveal
               >
-                <a href="https://wa.me/5569992114236" target="_blank" rel="noreferrer" aria-label={`Conversar sobre um projeto como ${item.brand}`}>
+                <a href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer" aria-label={`Conversar sobre um projeto como ${item.brand}`}>
                   <div className="portfolio-image-wrap">
                     <img src={item.image} alt={`Projeto ${item.brand}`} loading={index === 0 ? "eager" : "lazy"} />
                     <div className="portfolio-mini-hero" aria-hidden="true">
@@ -248,20 +270,29 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="snap-block is-right iphone-support-section" data-reveal>
+      <section className="snap-block is-right iphone-support-section">
         <div className="container snap-grid">
           <ScrollyCaseShowcase slides={portfolioCases} />
           <div className="snap-copy">
             <p className="section-label">Mídias sociais</p>
-            <TextReveal>
-              Design que para o scroll e faz a pessoa querer olhar de novo.
-            </TextReveal>
+            <TextAnimate
+              as="h2"
+              by="word"
+              animation="fadeIn"
+              delay={0}
+              duration={0.35}
+              startOnView
+              className="snap-title"
+            >
+              {`Design que para o scroll e faz a pessoa querer olhar de novo.`}
+            </TextAnimate>
             <TextAnimate
               as="p"
               by="word"
               animation="fadeIn"
-              delay={0.6}
-              duration={0.4}
+              delay={0.3}
+              duration={0.35}
+              startOnView
               className="snap-aside"
               highlightWords={["scroll", "curiosidade", "gatilhos", "olhar"]}
             >
@@ -271,19 +302,28 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="snap-block is-left" data-reveal>
+      <section className="snap-block is-left process-section">
         <div className="container snap-grid process-snap-grid">
           <div className="snap-copy">
             <p className="section-label">Como a gente trabalha</p>
-            <TextReveal>
-              Imersão antes de tudo. Construção junto com você. Operação que continua depois.
-            </TextReveal>
+            <TextAnimate
+              as="h2"
+              by="word"
+              animation="fadeIn"
+              delay={0}
+              duration={0.35}
+              startOnView
+              className="snap-title"
+            >
+              {`Imersão antes de tudo. Construção junto com você. Operação que continua depois.`}
+            </TextAnimate>
             <TextAnimate
               as="p"
               by="word"
               animation="fadeIn"
-              delay={0.6}
-              duration={0.4}
+              delay={0.3}
+              duration={0.35}
+              startOnView
               highlightWords={["ajustar"]}
             >
               {`Um processo enxuto onde entramos no seu contexto, montamos a estrutura com você do lado e ficamos acompanhando para ajustar o que precisa.`}
@@ -293,36 +333,45 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="snap-block is-center" data-reveal>
+      <section className="snap-block is-center production-section">
         <SistemasEmProducao />
       </section>
 
-      <section className="snap-block is-center promise-section" data-reveal>
+      <section className="snap-block is-center promise-section">
         <div className="container promise-wrap">
           <div className="promise-stage">
-            <Plasma color="#9feaff" opacity={0.5} scale={1.1} mouseInteractive={false} className="promise-plasma" />
+            <Plasma color="#9feaff" opacity={0.24} scale={0.96} mouseInteractive={false} className="promise-plasma" />
             <NeonGradientCard className="promise-neon-card" borderRadius={34}>
               <p className="section-label">Próximo passo</p>
-              <TextReveal>
-                Se a sua marca já é boa, ela precisa parecer impossível de ignorar.
-              </TextReveal>
+              <TextAnimate
+                as="h2"
+                by="word"
+                animation="fadeIn"
+                delay={0}
+                duration={0.35}
+                startOnView
+                className="snap-title"
+              >
+                {`Se a sua marca já é boa, ela precisa parecer impossível de ignorar.`}
+              </TextAnimate>
               <TextAnimate
                 as="p"
                 by="word"
                 animation="fadeIn"
-                delay={0.5}
-                duration={0.45}
+                delay={0.3}
+                duration={0.35}
+                startOnView
                 highlightWords={["presença", "design", "operação", "valor"]}
               >
                 {`A Núcleo entra para organizar presença, design e operação digital. Você continua no que sabe fazer melhor: entregar valor ao cliente.`}
               </TextAnimate>
               <div className="hero-actions">
-                <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noreferrer">
+                <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">
                   Agendar diagnóstico
                 </RainbowButton>
                 <Link className="btn btn-secondary" to="/solucoes">Ver soluções</Link>
               </div>
-              <p className="promise-microcopy">
+              <p className="promise-microcopy" data-reveal>
                 Uma conversa objetiva para entender onde sua marca está perdendo atenção, clareza ou oportunidade.
               </p>
             </NeonGradientCard>

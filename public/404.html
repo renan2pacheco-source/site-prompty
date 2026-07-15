@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <script>
+      (function () {
+        var base = "/site-2-nucleo/";
+        var path = window.location.pathname;
+        var relativePath = path.indexOf(base) === 0 ? path.slice(base.length) : "";
+        var query = window.location.search ? "&q=" + encodeURIComponent(window.location.search.slice(1)) : "";
+        var hash = window.location.hash ? "&h=" + encodeURIComponent(window.location.hash.slice(1)) : "";
+        window.location.replace(base + "?p=" + encodeURIComponent(relativePath) + query + hash);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
