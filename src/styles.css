@@ -121,12 +121,19 @@ img { display: block; max-width: 100%; }
 }
 
 .hero {
-  min-height: 100dvh;
+  /* Reason: usar align-content: center em vez de place-items: center evita
+     corte do conteúdo quando ele excede 100dvh. align-items: start garante
+     que o conteúdo começa do topo, e align-content distribui a sobra
+     igualmente, sem cortar nada. min-height mantém o efeito tela cheia
+     quando o conteúdo cabe. */
+  min-height: max(820px, 100dvh);
   margin-top: calc(-1 * var(--header-height));
-  padding-top: var(--header-height);
+  padding: calc(var(--header-height) + 32px) 0 clamp(60px, 8vw, 100px);
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   overflow: visible;
   isolation: isolate;
 }
@@ -147,6 +154,43 @@ img { display: block; max-width: 100%; }
   z-index: 1;
 }
 
+.hero-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero logo — limpa, centralizada, sem efeito glass */
+.hero-logo-hero {
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-logo-hero img {
+  width: min(220px, 52vw);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 30px rgba(159, 234, 255, .18));
+}
+
+.hero-logo-center {
+  width: min(220px, 50vw);
+  height: min(220px, 50vw);
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 28px rgba(167, 139, 250, 0.22));
+}
+
+
 .hero-kicker,
 .section-label {
   margin: 0;
@@ -163,21 +207,21 @@ h1, h2, h3 {
 }
 
 h1 {
-  max-width: 12.5ch;
-  margin: 18px auto 0;
+  max-width: 16ch;
+  margin: 14px auto 0;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(4rem, 10vw, 6rem);
+  font-size: clamp(2.8rem, 7vw, 4.4rem);
   font-weight: 700;
   letter-spacing: -.035em;
-  line-height: .88;
+  line-height: .95;
 }
 
 .hero-copy {
-  max-width: 690px;
-  margin: 26px auto 0;
+  max-width: 580px;
+  margin: 18px auto 0;
   color: rgba(248,248,248,.82);
-  font-size: clamp(1rem, 2vw, 1.18rem);
-  line-height: 1.75;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
@@ -736,7 +780,7 @@ section.block {
   .header-nav { gap: 14px; }
   .header-nav a { font-size: .80rem; padding: 6px 0; }
   .btn-header-cta { display: none; }
-  .hero { min-height: calc(100dvh - 76px); }
+  .hero { min-height: max(720px, calc(100dvh - 76px)); }
   .solution-item { grid-template-columns: 1fr; }
   .pricing-stage { padding-top: 128px; }
   .pricing-spotlight { --lamp-w: 116px; height: 240px; }
