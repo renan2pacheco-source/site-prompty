@@ -30,8 +30,8 @@
 ## Verificação
 - `npx tsc --noEmit` → exit 0
 - `npm run build` → ✓ built in 1.76s
-- Screenshots em `/tmp/nucleo-atom/prod-{0..5}.png` (capturados a cada 500ms) confirmam rotação dos ícones
-- Mobile screenshot em `/tmp/nucleo-atom/prod-mobile.png` confirma layout responsivo
+- Screenshots em `/tmp/prompty-atom/prod-{0..5}.png` (capturados a cada 500ms) confirmam rotação dos ícones
+- Mobile screenshot em `/tmp/prompty-atom/prod-mobile.png` confirma layout responsivo
 
 ## Lições aprendidas
 

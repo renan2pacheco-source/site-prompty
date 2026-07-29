@@ -137,12 +137,15 @@ export function HomePage() {
       <section className="hero hero-fade" id="hero">
         <GradientBackground />
         <div className="hero-shade" aria-hidden="true" />
-        <div className="container hero-content">
+        <div className="container hero-content hero-centered">
+          <div className="hero-logo-hero">
+            <img src={`${BASE}logo-hero-prompty.png`} alt="Prompty" />
+          </div>
           <p className="hero-kicker">Assessoria de tecnologia para empresas e clínicas premium.</p>
           <SplitText
             tag="h1"
-            text="Construímos a base para que sua empresa seja vista e tenha autoridade no mercado digital."
-            highlightWords={["vista", "autoridade"]}
+            text="Sua marca com autoridade e presença digital premium."
+            highlightWords={["autoridade", "premium"]}
             static
           />
           <TextAnimate
@@ -152,10 +155,9 @@ export function HomePage() {
             delay={0.4}
             duration={0.5}
             className="hero-copy"
-            highlightWords={["presença", "operação"]}
             static
           >
-            {`Atuamos como um consultor de negócios, do nosso lado do balcão. Cuidamos de presença, dados e operação para que sua marca seja encontrada, entendida e fechada por quem está pronto para comprar.`}
+            {`Cuidamos de posicionamento, design e operação para que sua empresa seja encontrada e escolhida por clientes prontos para comprar.`}
           </TextAnimate>
           <div className="hero-actions">
             <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">
@@ -179,7 +181,7 @@ export function HomePage() {
               startOnView
               className="snap-title"
             >
-              {`A maioria das marcas não perde cliente por falta de qualidade — perde por falta de clareza.`}
+              {`Em um mercado competitivo, quem domina a atenção do espectador sai na frente.`}
             </TextAnimate>
           </div>
           <TextAnimate
@@ -210,7 +212,7 @@ export function HomePage() {
               startOnView
               className="snap-title"
             >
-              {`Projetos que fazem a marca ser percebida com a força que ela já tem.`}
+              {`O cliente precisa entender o valor da sua marca antes da primeira conversa.`}
             </TextAnimate>
             <TextAnimate
               as="p"
@@ -219,9 +221,9 @@ export function HomePage() {
               delay={0.3}
               duration={0.35}
               startOnView
-              highlightWords={["clareza", "confiança", "conversa"]}
+              highlightWords={["moderno", "filtra", "prepara"]}
             >
-              {`Cada tela organiza clareza, confiança e intenção para que o cliente entenda valor antes mesmo da primeira conversa.`}
+              {`Um site moderno te coloca à frente da concorrência, filtra os clientes certos e os prepara para a equipe de vendas.`}
             </TextAnimate>
           </div>
 
