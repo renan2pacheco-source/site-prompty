@@ -2,7 +2,7 @@ import { TextAnimate } from "../components/TextAnimate";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 export function ContatoPage() {
-  useDocumentTitle("Contato — Núcleo Digital");
+  useDocumentTitle("Contato — Prompty");
 
   return (
     <div className="container page-shell">
@@ -19,7 +19,7 @@ export function ContatoPage() {
       </section>
       <section className="contact-grid" data-reveal>
         <a className="liquid-glass" href="mailto:renan20305@gmail.com">renan20305@gmail.com</a>
-        <a className="liquid-glass" href="https://instagram.com/nucleo_digit4l" target="_blank" rel="noopener noreferrer">@nucleo_digit4l</a>
+        <a className="liquid-glass" href="https://instagram.com/prompty" target="_blank" rel="noopener noreferrer">@prompty</a>
         <a className="liquid-glass" href="tel:+5569992114236">+55 (69) 99211-4236</a>
       </section>
     </div>

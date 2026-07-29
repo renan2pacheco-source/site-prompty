@@ -31,7 +31,7 @@ const portfolioCases = [
     headline: "Viver acima do padrão, vender acima do ticket.",
     ctaLabel: "Agendar visita",
     phoneImage: `${BASE}social-feed/strategy.webp`,
-    handle: "nucleo.digital",
+    handle: "prompty",
     caption: "Estratégia visual para fazer a marca parar de ser só mais uma no feed.",
     postLabel: "Estratégia",
     stats: "2.8k curtidas",
@@ -57,7 +57,7 @@ const portfolioCases = [
     headline: "Bons momentos, sempre — do cardápio ao delivery.",
     ctaLabel: "Reservar mesa",
     phoneImage: `${BASE}social-feed/attention.webp`,
-    handle: "nucleo.digital",
+    handle: "prompty",
     caption: "Design que prende atenção antes da pessoa decidir continuar rolando.",
     postLabel: "Atenção",
     stats: "3.4k curtidas",
@@ -83,7 +83,7 @@ const portfolioCases = [
     headline: "Disciplina, foco, constância. Resultados reais.",
     ctaLabel: "Matricule-se",
     phoneImage: `${BASE}social-feed/communication.webp`,
-    handle: "nucleo.digital",
+    handle: "prompty",
     caption: "Negócio bom também precisa comunicar bem. Visual é presença de marca.",
     postLabel: "Comunicação",
     stats: "1.9k curtidas",
@@ -109,7 +109,7 @@ const portfolioCases = [
     headline: "Enxergue o que realmente importa para o seu cliente.",
     ctaLabel: "Ver coleção",
     phoneImage: `${BASE}social-feed/visibility.webp`,
-    handle: "nucleo.digital",
+    handle: "prompty",
     caption: "Quem não é visto não é lembrado. Social media precisa ter impacto.",
     postLabel: "Visibilidade",
     stats: "4.1k curtidas",
@@ -130,7 +130,7 @@ const portfolioCases = [
 ] as const;
 
 export function HomePage() {
-  useDocumentTitle("Núcleo Digital — Construímos a base para sua empresa ter autoridade no digital");
+  useDocumentTitle("Prompty — Construímos a base para sua empresa ter autoridade no digital");
 
   return (
     <div className="page-snap">
@@ -363,7 +363,7 @@ export function HomePage() {
                 startOnView
                 highlightWords={["presença", "design", "operação", "valor"]}
               >
-                {`A Núcleo entra para organizar presença, design e operação digital. Você continua no que sabe fazer melhor: entregar valor ao cliente.`}
+                {`A Prompty entra para organizar presença, design e operação digital. Você continua no que sabe fazer melhor: entregar valor ao cliente.`}
               </TextAnimate>
               <div className="hero-actions">
                 <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">

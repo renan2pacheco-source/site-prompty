@@ -11,7 +11,7 @@ const solutions = [
 ] as const;
 
 export function SolucoesPage() {
-  useDocumentTitle("Soluções — Núcleo Digital");
+  useDocumentTitle("Soluções — Prompty");
 
   return (
     <div className="container page-shell">

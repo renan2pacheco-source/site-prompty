@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="footer" id="contato">
       <div className="footer-left">
         <Link to="/" aria-label="Ir para o início" className="footer-logo-link">
-          <img src={`${import.meta.env.BASE_URL}brand-nucleo-recorte.png`} alt="Núcleo Digital" className="footer-logo" />
+          <img src={`${import.meta.env.BASE_URL}brand-prompty-recorte.png`} alt="Prompty" className="footer-logo" />
         </Link>
         <p className="footer-tagline">Assessoria de posicionamento, design e automação.</p>
       </div>
@@ -22,15 +22,15 @@ export function SiteFooter() {
       <div className="footer-right">
         <div className="footer-socials">
           <SocialIconButton
-            href="https://instagram.com/nucleo_digit4l"
+            href="https://instagram.com/prompty"
             external
             brand="instagram"
             icon={<InstagramIcon />}
             label="Instagram"
-            tooltipName="Núcleo Digital"
-            tooltipHandle="@nucleo_digit4l"
+            tooltipName="Prompty"
+            tooltipHandle="@prompty"
             tooltipAbout="Cases e bastidores"
-            avatarLetter="N"
+            avatarLetter="P"
           />
           <SocialIconButton
             href="https://wa.me/5569992114236"
@@ -38,10 +38,10 @@ export function SiteFooter() {
             brand="whatsapp"
             icon={<WhatsAppIcon />}
             label="WhatsApp"
-            tooltipName="Núcleo Digital"
+            tooltipName="Prompty"
             tooltipHandle="+55 (69) 99211-4236"
             tooltipAbout="Atendimento rápido"
-            avatarLetter="N"
+            avatarLetter="P"
           />
         </div>
         <div className="contacts">

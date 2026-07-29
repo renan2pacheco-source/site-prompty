@@ -27,7 +27,7 @@ type Props = {
 
 export function MobileUIPreview({ slide }: Props) {
   const style = { "--case-accent": slide.accent } as React.CSSProperties;
-  const handle = slide.handle ?? "nucleo.digital";
+  const handle = slide.handle ?? "prompty";
   const postLabel = slide.postLabel ?? slide.topTag;
   const caption = slide.caption ?? slide.headline;
   const stats = slide.stats ?? "1.2k curtidas";

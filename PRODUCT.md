@@ -10,7 +10,7 @@ Empreendedores, prestadores de serviço premium e marcas em crescimento que prec
 
 ## Product Purpose
 
-Apresentar a Núcleo Digital como parceira de posicionamento, design e automação para transformar presença digital em autoridade percebida, desejo e conversas qualificadas.
+Apresentar a Prompty como parceira de posicionamento, design e automação para transformar presença digital em autoridade percebida, desejo e conversas qualificadas.
 
 ## Brand Personality
 

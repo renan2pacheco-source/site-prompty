@@ -26,7 +26,7 @@ const plans = [
 ];
 
 export function InvestimentoPage() {
-  useDocumentTitle("Investimento — Núcleo Digital");
+  useDocumentTitle("Investimento — Prompty");
 
   return (
     <div className="container page-shell">
@@ -66,7 +66,7 @@ export function InvestimentoPage() {
               {`Quer entender qual plano combina com a sua operação?`}
             </TextAnimate>
           </p>
-          <a className="btn btn-primary" href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">Conversar com a Núcleo</a>
+          <a className="btn btn-primary" href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">Conversar com a Prompty</a>
         </div>
       </section>
     </div>

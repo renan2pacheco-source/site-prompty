@@ -1,6 +1,6 @@
 # Deploy no GitHub Pages
 
-O projeto esta configurado para publicar em `https://<usuario>.github.io/site-2-nucleo/`.
+O projeto esta configurado para publicar em `https://<usuario>.github.io/site-prompty/`.
 
 1. Execute `npm run build`.
 2. Publique o conteudo de `dist/` no GitHub Pages.
