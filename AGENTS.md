@@ -27,3 +27,12 @@ codigo/
 - Componentes funcionais com hooks
 - Testes com Vitest
 - Build: `npm run build` antes de declarar pronto
+
+## 🚨 REGRAS DE DEPLOY (NUNCA VIOLAR)
+- **Único remote**: `origin → renan2pacheco-source/site-prompty.git`
+- **`base` no vite.config.ts**: `/site-prompty/` — NUNCA mude
+- **URL final**: `https://renan2pacheco-source.github.io/site-prompty/`
+- **GitHub Actions** faz o deploy automático no push pra `main`
+- **NUNCA faça deploy manual** — não crie script, não dê push em gh-pages
+- **NUNCA crie outro remote** — se existir outro remote, remova
+- **DEPLOY.md** no projeto tem todos os detalhes
