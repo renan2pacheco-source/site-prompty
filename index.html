@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Núcleo Digital — Assessoria de Autoridade Digital para marcas premium." />
+    <title>Núcleo Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Sora:wght@500;600;700;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="/site-2-nucleo/assets/index-CsZzNBDG.js"></script>
+    <link rel="stylesheet" crossorigin href="/site-2-nucleo/assets/index-vt5HwtwC.css">
+  </head>
+  <body>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var path = params.get("p");
+        if (!path) return;
+
+        var base = "/site-2-nucleo/";
+        var query = params.get("q");
+        var hash = params.get("h");
+        var destination = base + path.replace(/^\//, "");
+        if (query) destination += "?" + query;
+        if (hash) destination += "#" + hash;
+        window.history.replaceState(null, "", destination);
+      })();
+    </script>
+    <div id="root"></div>
+    <link rel="preload" as="image" href="/site-2-nucleo/social-feed/strategy.webp" type="image/webp" />
+  </body>
+</html>
