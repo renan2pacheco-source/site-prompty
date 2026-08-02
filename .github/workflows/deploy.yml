@@ -29,15 +29,13 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-          cache-dependency-path: codigo/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - run: npm ci
-        working-directory: ./codigo
 
       - run: npm run build
-        working-directory: ./codigo
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
@@ -45,7 +43,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./codigo/dist
+          path: ./dist
 
       - name: Deploy to GitHub Pages
         id: deployment
