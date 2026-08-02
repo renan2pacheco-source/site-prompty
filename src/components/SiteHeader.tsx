@@ -11,7 +11,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand-link" to="/" aria-label="Ir para o início">
-          <img src={`${import.meta.env.BASE_URL}brand-prompty-recorte.png`} alt="Prompty" className="brand-logo" />
+          <img src={`${import.meta.env.BASE_URL}logo-keycap.webp`} alt="Prompty" className="brand-logo" />
         </Link>
         <div className="header-actions-wrap">
           <nav className="header-nav" aria-label="Navegação principal">

@@ -79,9 +79,9 @@
 /* Plasma backdrop — referência do MagicUI Plasmabg adaptado */
 .plasma-stage {
   position: absolute;
-  inset: 0;
+  inset: -20% -5%;           /* expande além da seção para cobrir as bordas */
   z-index: 0;
-  overflow: visible;
+  overflow: hidden;           /* contém os pseudoelementos animados */
   border-radius: inherit;
   background:
     radial-gradient(circle at 34% 32%, color-mix(in srgb, var(--plasma-color, #7c5cff) 64%, transparent), transparent 36%),
@@ -91,27 +91,42 @@
   transform: scale(var(--plasma-scale, 1));
   pointer-events: none;
   will-change: transform, opacity;
+  /* Fade suave nas bordas verticais — elimina o corte seco entre seções */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 18%,
+    black 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 18%,
+    black 82%,
+    transparent 100%
+  );
 }
 
 .plasma-stage::before,
 .plasma-stage::after {
   content: "";
   position: absolute;
-  inset: -16% -10%;
+  inset: 0;                   /* relativo ao plasma-stage que já expande */
   border-radius: inherit;
   background:
     radial-gradient(circle at 24% 42%, color-mix(in srgb, var(--plasma-color, #7c5cff) 86%, white 10%), transparent 34%),
     radial-gradient(circle at 76% 28%, rgba(159, 234, 255, .42), transparent 32%),
     radial-gradient(circle at 54% 78%, rgba(124, 92, 255, .34), transparent 38%);
+  transform: scale(1.2);      /* escala compensa o inset zerado */
   animation: plasma-drift var(--plasma-duration, 24s) var(--plasma-timing, linear) var(--plasma-iteration, infinite);
   animation-direction: var(--plasma-direction, normal);
 }
 
 .plasma-stage::after {
-  inset: -22% -14%;
   opacity: .7;
   mix-blend-mode: screen;
-  transform: rotate(28deg) scale(1.08);
+  transform: rotate(28deg) scale(1.3);
   animation-name: plasma-drift-alt;
 }
 
@@ -132,4 +147,119 @@
   .plasma-stage::after {
     animation: none;
   }
+}
+
+@media (max-width: 768px) {
+  .plasma-stage::before,
+  .plasma-stage::after {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   Apple-Style Liquid Glass Logo Component
+   ============================================================ */
+.hero-logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.liquid-glass-logo {
+  position: relative;
+  width: min(200px, 45vw);
+  height: min(200px, 45vw);
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+  cursor: pointer;
+}
+
+.liquid-glass-logo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Diagonal liquid reflection sweep */
+.liquid-glass-logo::after {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(-10deg);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.liquid-glass-logo:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 
+    0 24px 50px rgba(124, 92, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+}
+
+.liquid-glass-logo:hover::after {
+  transform: translate(30%, 30%) rotate(-10deg);
+}
+
+.logo-symbol-img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  position: relative;
+  z-index: 3;
+  /* Preserva pixels originais e dá nitidez */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+
+.logo-text-brand {
+  font-family: "Sora", sans-serif;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--text);
+  margin-top: 4px;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.72) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }

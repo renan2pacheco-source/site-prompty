@@ -1,21 +1,20 @@
-import { useRef } from "react";
 import AnalyticsRoundedIcon from "@mui/icons-material/AnalyticsRounded";
+import AutoAwesomeRoundedIcon from "@mui/icons-material/AutoAwesomeRounded";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
 import LocationOnRoundedIcon from "@mui/icons-material/LocationOnRounded";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 
-import { AnimatedBeam } from "./AnimatedBeam";
+import { OrbitingCircles } from "./ui/OrbitingCircles";
 import { TextAnimate } from "./TextAnimate";
 
-export function SistemasEmProducao() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const siteRef = useRef<HTMLDivElement>(null);
-  const instagramRef = useRef<HTMLDivElement>(null);
-  const mapsRef = useRef<HTMLDivElement>(null);
-  const whatsappRef = useRef<HTMLDivElement>(null);
-  const dashboardRef = useRef<HTMLDivElement>(null);
+const TikTokIcon = ({ style }: { style?: React.CSSProperties }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" style={style}>
+    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+  </svg>
+);
 
+export function SistemasEmProducao() {
   return (
     <div className="sistemas-wrap">
       <header className="sistemas-header" data-reveal>
@@ -44,185 +43,69 @@ export function SistemasEmProducao() {
         {`Site, Instagram, Google Maps, WhatsApp e CRM trabalhando juntos para transformar atenção em conversa e conversa em oportunidade.`}
       </TextAnimate>
 
-      <div className="sistemas-stage" data-reveal>
-        <div className="beam-demo neuron-map" ref={containerRef} aria-label="Integração entre canais digitais">
-          <span className="neuron-aura" aria-hidden="true" />
-          <svg className="neuron-web" viewBox="0 0 900 620" aria-hidden="true" preserveAspectRatio="none">
-            <path d="M 182 212 C 286 96, 462 82, 640 172" />
-            <path d="M 640 172 C 768 234, 814 358, 704 450" />
-            <path d="M 704 450 C 568 548, 372 540, 216 450" />
-            <path d="M 216 450 C 126 356, 104 262, 182 212" />
-            <path d="M 182 212 C 342 268, 438 330, 468 326" />
-            <path d="M 640 172 C 566 238, 528 286, 468 326" />
-            <path d="M 216 450 C 340 406, 406 360, 468 326" />
-            <path d="M 704 450 C 616 404, 542 364, 468 326" />
-            <path d="M 250 196 C 370 162, 530 182, 674 282" />
-            <path d="M 182 372 C 330 510, 566 500, 746 330" />
-            <path d="M 346 174 C 410 256, 488 386, 582 496" />
-            <path d="M 318 486 C 354 334, 494 210, 592 142" />
-          </svg>
-          <span className="neuron-speck neuron-speck--a" aria-hidden="true" />
-          <span className="neuron-speck neuron-speck--b" aria-hidden="true" />
-          <span className="neuron-speck neuron-speck--c" aria-hidden="true" />
-          <span className="neuron-speck neuron-speck--d" aria-hidden="true" />
-          <span className="neuron-speck neuron-speck--e" aria-hidden="true" />
+      <div className="orbiting-circles-container" data-reveal>
+        <span className="orbiting-circles-title">PROMPTY</span>
 
-          <div className="beam-outer beam-outer--site" ref={siteRef} aria-label="Site">
-            <LanguageRoundedIcon />
-          </div>
-
-          <div className="beam-outer beam-outer--instagram" ref={instagramRef} aria-label="Instagram">
-            <InstagramIcon />
-          </div>
-
-          <div className="beam-outer beam-outer--maps" ref={mapsRef} aria-label="Google Maps">
-            <LocationOnRoundedIcon />
-          </div>
-
-          <div className="beam-outer beam-outer--whatsapp" ref={whatsappRef} aria-label="WhatsApp">
-            <WhatsAppIcon />
-          </div>
-
-          <div className="beam-center" ref={dashboardRef} aria-label="Dashboard">
-            <AnalyticsRoundedIcon />
-          </div>
-
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={siteRef}
-            toRef={dashboardRef}
-            curvature={-78}
-            pathOpacity={0.18}
-            pathWidth={1.8}
-            gradientStartColor="#9feaff"
-            gradientStopColor="#9c40ff"
-            duration={4}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={instagramRef}
-            toRef={dashboardRef}
-            curvature={88}
-            pathOpacity={0.16}
-            pathWidth={1.8}
-            gradientStartColor="#9feaff"
-            gradientStopColor="#ffaa40"
-            duration={5}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={mapsRef}
-            toRef={dashboardRef}
-            curvature={84}
-            pathOpacity={0.15}
-            pathWidth={1.8}
-            gradientStartColor="#7c5cff"
-            gradientStopColor="#9c40ff"
-            duration={4.5}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={whatsappRef}
-            toRef={dashboardRef}
-            curvature={-92}
-            pathOpacity={0.16}
-            pathWidth={1.8}
-            gradientStartColor="#ffaa40"
-            gradientStopColor="#9feaff"
-            duration={5.5}
-          />
-
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={siteRef}
-            toRef={instagramRef}
-            curvature={42}
-            pathOpacity={0.1}
-            pathWidth={1}
-            gradientStartColor="#9feaff"
-            gradientStopColor="#7c5cff"
-            duration={6}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={instagramRef}
-            toRef={whatsappRef}
-            curvature={-66}
-            pathOpacity={0.09}
-            pathWidth={1}
-            gradientStartColor="#7c5cff"
-            gradientStopColor="#ffaa40"
-            duration={6.5}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={whatsappRef}
-            toRef={mapsRef}
-            curvature={-38}
-            pathOpacity={0.1}
-            pathWidth={1}
-            gradientStartColor="#ffaa40"
-            gradientStopColor="#7c5cff"
-            duration={5.5}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={mapsRef}
-            toRef={siteRef}
-            curvature={54}
-            pathOpacity={0.09}
-            pathWidth={1}
-            gradientStartColor="#7c5cff"
-            gradientStopColor="#9feaff"
-            duration={7}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={siteRef}
-            toRef={whatsappRef}
-            curvature={120}
-            pathOpacity={0.075}
-            pathWidth={1}
-            gradientStartColor="#9feaff"
-            gradientStopColor="#ffaa40"
-            duration={8}
-            reverse
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={instagramRef}
-            toRef={mapsRef}
-            curvature={-128}
-            pathOpacity={0.075}
-            pathWidth={1}
-            gradientStartColor="#7c5cff"
-            gradientStopColor="#9feaff"
-            duration={8.5}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={siteRef}
-            toRef={mapsRef}
-            curvature={-26}
-            pathOpacity={0.06}
-            pathWidth={0.9}
-            gradientStartColor="#9feaff"
-            gradientStopColor="#7c5cff"
-            duration={9}
-          />
-          <AnimatedBeam
-            containerRef={containerRef}
-            fromRef={instagramRef}
-            toRef={whatsappRef}
-            curvature={28}
-            pathOpacity={0.06}
-            pathWidth={0.9}
-            gradientStartColor="#ffaa40"
-            gradientStopColor="#9c40ff"
-            duration={9.5}
-            reverse
-          />
-        </div>
+        {/* Cada ícone na sua própria órbita */}
+        <OrbitingCircles
+          style={{ width: "38px", height: "38px" }}
+          duration={18}
+          delay={9}
+          radius={60}
+        >
+          <WhatsAppIcon style={{ color: "#25D366" }} />
+        </OrbitingCircles>
+        <OrbitingCircles
+          style={{ width: "38px", height: "38px" }}
+          duration={19}
+          delay={0}
+          radius={82}
+          reverse
+        >
+          <TikTokIcon style={{ color: "#fff" }} />
+        </OrbitingCircles>
+        <OrbitingCircles
+          style={{ width: "40px", height: "40px" }}
+          duration={20}
+          delay={10}
+          radius={104}
+        >
+          <InstagramIcon style={{ color: "#E1306C" }} />
+        </OrbitingCircles>
+        <OrbitingCircles
+          style={{ width: "42px", height: "42px" }}
+          duration={22}
+          delay={0}
+          radius={126}
+          reverse
+        >
+          <LanguageRoundedIcon style={{ color: "#9feaff" }} />
+        </OrbitingCircles>
+        <OrbitingCircles
+          style={{ width: "42px", height: "42px" }}
+          duration={23}
+          delay={11}
+          radius={148}
+        >
+          <AnalyticsRoundedIcon style={{ color: "#9feaff" }} />
+        </OrbitingCircles>
+        <OrbitingCircles
+          style={{ width: "46px", height: "46px" }}
+          duration={25}
+          delay={0}
+          radius={170}
+          reverse
+        >
+          <LocationOnRoundedIcon style={{ color: "#EA4335" }} />
+        </OrbitingCircles>
+        <OrbitingCircles
+          style={{ width: "48px", height: "48px" }}
+          duration={26}
+          delay={13}
+          radius={192}
+        >
+          <AutoAwesomeRoundedIcon style={{ color: "#9c40ff" }} />
+        </OrbitingCircles>
       </div>
     </div>
   );

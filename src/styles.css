@@ -32,9 +32,7 @@ img { display: block; max-width: 100%; }
 
 .wrap {
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 50% -10%, rgba(159, 234, 255, .12), transparent 34%),
-    linear-gradient(180deg, #050505 0%, #080808 44%, #050505 100%);
+  background: #050505;
 }
 
 .container {
@@ -139,13 +137,7 @@ img { display: block; max-width: 100%; }
 }
 
 .hero-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 50% 44%, rgba(0, 0, 0, .1), rgba(0,0,0,.72) 74%),
-    linear-gradient(90deg, rgba(0,0,0,.68), transparent 24%, transparent 76%, rgba(0,0,0,.68));
+  display: none; /* Reason: hero agora é preta pura sem plasma — shade só servia pra integrar o plasma */
 }
 .hero-content {
   padding: 0;
@@ -163,19 +155,85 @@ img { display: block; max-width: 100%; }
 
 /* Hero logo — limpa, centralizada, sem efeito glass */
 .hero-logo-hero {
-  margin: 0 auto 24px;
+  margin: 16px auto 24px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   position: relative;
   z-index: 2;
+  gap: 12px;
 }
 
 .hero-logo-hero img {
-  width: min(220px, 52vw);
+  width: min(360px, 70vw);
   height: auto;
   display: block;
   filter: drop-shadow(0 0 30px rgba(159, 234, 255, .18));
+}
+
+.hero-logo-text {
+  font-family: Manrope, Inter, system-ui, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--text);
+  text-transform: lowercase;
+  opacity: 0.95;
+  margin-top: 4px;
+}
+
+/* Indicador de scroll animado */
+.hero-scroll-indicator {
+  margin: clamp(40px, 6vw, 72px) auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.scroll-text {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--muted-strong);
+  font-weight: 600;
+}
+
+.scroll-mouse {
+  width: 20px;
+  height: 32px;
+  border: 1.5px solid var(--muted);
+  border-radius: 12px;
+  position: relative;
+}
+
+.scroll-wheel {
+  width: 3px;
+  height: 6px;
+  background-color: var(--muted-strong);
+  border-radius: 1px;
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scroll-wheel-anim 1.6s ease-in-out infinite;
+}
+
+@keyframes scroll-wheel-anim {
+  0% { top: 6px; opacity: 1; }
+  50% { top: 14px; opacity: 0; }
+  100% { top: 6px; opacity: 1; }
+}
+
+@media (max-height: 720px) {
+  .hero-scroll-indicator {
+    display: none;
+  }
 }
 
 .hero-logo-center {
@@ -191,7 +249,16 @@ img { display: block; max-width: 100%; }
 }
 
 
-.hero-kicker,
+.hero-kicker {
+  margin: 0;
+  color: #e8e8e8;
+  font-family: "Mango Grotesque", "Sora", sans-serif;
+  font-size: clamp(.78rem, 1.2vw, .95rem);
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
 .section-label {
   margin: 0;
   color: var(--cyan);
@@ -210,7 +277,7 @@ h1 {
   max-width: 16ch;
   margin: 14px auto 0;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2.8rem, 7vw, 4.4rem);
+  font-size: clamp(2.5rem, 6.5vw, 3.8rem);
   font-weight: 700;
   letter-spacing: -.035em;
   line-height: .95;
@@ -827,8 +894,26 @@ section.block {
     letter-spacing: -.01em;
   }
   .btn {
-    min-height: 46px;
-    padding-inline: 18px;
+    min-height: 40px;
+    padding-inline: 16px;
+    font-size: 0.85rem;
+  }
+  .hero-kicker {
+    max-width: 100%;
+    padding-inline: 4px;
+    font-size: .6rem;
+    letter-spacing: .16em;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .hero-logo-hero {
+    margin: 10px auto 16px;
+    gap: 8px;
+  }
+  .hero-logo-text {
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    margin-top: 2px;
   }
   .conversion-band {
     align-items: stretch;

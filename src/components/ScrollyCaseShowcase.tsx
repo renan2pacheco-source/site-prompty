@@ -14,18 +14,12 @@ const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export function ScrollyCaseShowcase({ slides }: Props) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const autoplayRef = useRef<number | null>(null);
-  const wheelLockRef = useRef<number | null>(null);
-  const touchStartYRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const reduced = useReducedMotion();
 
   const slide = slides[activeIndex] ?? slides[0];
-
-  const goToSlide = (direction: 1 | -1) => {
-    setActiveIndex((current) => (current + direction + slides.length) % slides.length);
-  };
 
   useEffect(() => {
     const node = rootRef.current;
@@ -50,7 +44,7 @@ export function ScrollyCaseShowcase({ slides }: Props) {
       autoplayRef.current = null;
     }
 
-    if (reduced || isPaused || !isVisible || slides.length <= 1) return;
+    if (reduced || !isVisible || slides.length <= 1) return;
 
     autoplayRef.current = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % slides.length);
@@ -72,54 +66,12 @@ export function ScrollyCaseShowcase({ slides }: Props) {
     });
   }, [isVisible, slides]);
 
-  useEffect(() => {
-    return () => {
-      if (wheelLockRef.current !== null) {
-        window.clearTimeout(wheelLockRef.current);
-      }
-    };
-  }, []);
-
   if (!slide) return null;
 
   return (
     <div
       ref={rootRef}
       className="case-showcase"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
-      onWheel={(event) => {
-        if (slides.length <= 1 || Math.abs(event.deltaY) < 30) return;
-        event.preventDefault();
-        if (wheelLockRef.current !== null) return;
-        goToSlide(event.deltaY > 0 ? 1 : -1);
-        wheelLockRef.current = window.setTimeout(() => {
-          wheelLockRef.current = null;
-        }, 620);
-      }}
-      onTouchStart={(event) => {
-        touchStartYRef.current = event.touches[0]?.clientY ?? null;
-      }}
-      onTouchEnd={(event) => {
-        if (touchStartYRef.current === null || slides.length <= 1) return;
-        const endY = event.changedTouches[0]?.clientY ?? touchStartYRef.current;
-        const deltaY = touchStartYRef.current - endY;
-        touchStartYRef.current = null;
-        if (Math.abs(deltaY) > 34) goToSlide(deltaY > 0 ? 1 : -1);
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "ArrowDown" || event.key === "PageDown") {
-          event.preventDefault();
-          goToSlide(1);
-        }
-        if (event.key === "ArrowUp" || event.key === "PageUp") {
-          event.preventDefault();
-          goToSlide(-1);
-        }
-      }}
-      tabIndex={0}
       aria-label="Feed social dentro do celular"
     >
       <div className="case-showcase-glow" aria-hidden="true" />

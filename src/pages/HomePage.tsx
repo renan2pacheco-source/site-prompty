@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 
-import { GradientBackground } from "../components/GradientBackground";
 import { NeonGradientCard } from "../components/NeonGradientCard";
 import { Plasma } from "../components/Plasma";
 import { ProcessTimeline } from "../components/ProcessTimeline";
@@ -9,7 +8,6 @@ import { RainbowButton } from "../components/RainbowButton";
 import { ScrollyCaseShowcase } from "../components/ScrollyCaseShowcase";
 import { ShimmerButton } from "../components/ShimmerButton";
 import { SistemasEmProducao } from "../components/SistemasEmProducao";
-import { SplitText } from "../components/SplitText";
 import { TextAnimate } from "../components/TextAnimate";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
@@ -135,35 +133,17 @@ export function HomePage() {
   return (
     <div className="page-snap">
       <section className="hero hero-fade" id="hero">
-        <GradientBackground />
-        <div className="hero-shade" aria-hidden="true" />
         <div className="container hero-content hero-centered">
+          <p className="hero-kicker">assessoria de tecnologia, marketing e IA</p>
           <div className="hero-logo-hero">
-            <img src={`${BASE}logo-hero-prompty.png`} alt="Prompty" />
+            <img src={`${BASE}logo-keycap.webp`} alt="Prompty" />
+            <span className="hero-logo-text">prompty</span>
           </div>
-          <p className="hero-kicker">Assessoria de tecnologia para empresas e clínicas premium.</p>
-          <SplitText
-            tag="h1"
-            text="Sua marca com autoridade e presença digital premium."
-            highlightWords={["autoridade", "premium"]}
-            static
-          />
-          <TextAnimate
-            as="p"
-            by="word"
-            animation="blurInUp"
-            delay={0.4}
-            duration={0.5}
-            className="hero-copy"
-            static
-          >
-            {`Cuidamos de posicionamento, design e operação para que sua empresa seja encontrada e escolhida por clientes prontos para comprar.`}
-          </TextAnimate>
-          <div className="hero-actions">
-            <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">
-              Agendar diagnóstico
-            </RainbowButton>
-            <ShimmerButton href={`${BASE}investimento`}>Ver planos</ShimmerButton>
+          <div className="hero-scroll-indicator">
+            <span className="scroll-text">Role para explorar</span>
+            <div className="scroll-mouse">
+              <div className="scroll-wheel" />
+            </div>
           </div>
         </div>
       </section>

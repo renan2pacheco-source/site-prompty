@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="footer" id="contato">
       <div className="footer-left">
         <Link to="/" aria-label="Ir para o início" className="footer-logo-link">
-          <img src={`${import.meta.env.BASE_URL}brand-prompty-recorte.png`} alt="Prompty" className="footer-logo" />
+          <img src={`${import.meta.env.BASE_URL}logo-keycap.webp`} alt="Prompty" className="footer-logo" />
         </Link>
         <p className="footer-tagline">Assessoria de posicionamento, design e automação.</p>
       </div>

@@ -193,9 +193,7 @@
   align-items: start;
   min-height: auto;
   padding: clamp(92px, 12vh, 150px) 0;
-  background:
-    linear-gradient(180deg, var(--bg), #080808 48%, var(--bg)),
-    radial-gradient(circle at 92% 18%, rgba(159, 234, 255, .09), transparent 34%);
+  background: radial-gradient(circle at 92% 18%, rgba(159, 234, 255, .09), transparent 34%);
 }
 
 .portfolio-wrap {
@@ -663,6 +661,8 @@
     radial-gradient(circle at 64% 68%, rgba(124,92,255,.28), transparent 42%);
   filter: blur(34px);
   opacity: .78;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
 }
 
 .iphone-frame {
@@ -924,8 +924,8 @@
   max-width: 860px;
   margin: 16px auto 0;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(3rem, 6.6vw, 5.4rem);
-  line-height: .92;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: .95;
   letter-spacing: -.035em;
 }
 
@@ -974,7 +974,7 @@
 }
 
 .promise-wrap {
-  max-width: 1120px;
+  max-width: 780px;
 }
 
 .promise-neon-card {
@@ -987,12 +987,12 @@
 }
 
 .promise-neon-card::after {
-  opacity: .28;
-  filter: blur(34px);
+  opacity: .11;
+  filter: blur(16px);
 }
 
 .promise-neon-card .neon-gradient-card-inner {
-  padding: clamp(34px, 7vw, 88px);
+  padding: clamp(20px, 4vw, 42px);
   background:
     radial-gradient(circle at 18% 20%, rgba(159,234,255,.12), transparent 28%),
     linear-gradient(145deg, rgba(18,18,23,.9), rgba(5,5,7,.98));
@@ -1007,7 +1007,7 @@
 .promise-neon-card .text-reveal,
 .promise-neon-card .snap-title {
   max-width: 980px;
-  font-size: clamp(2.55rem, 5.6vw, 4.8rem);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
 }
 
 .promise-neon-card p:not(.section-label):not(.promise-microcopy) {
@@ -1268,37 +1268,51 @@
 @media (max-width: 560px) {
   .hero {
     min-height: auto;
-    padding: calc(var(--header-height) + 48px) 0 64px;
+    padding: calc(var(--header-height) + 12px) 0 24px;
   }
   .hero-content {
     text-align: center;
   }
   .hero-content h1 {
-    max-width: 12ch;
-    margin: 12px auto 0;
-    font-size: clamp(2.2rem, 8vw, 2.8rem);
-    line-height: 1.02;
+    max-width: 14ch;
+    margin: 8px auto 0;
+    font-size: clamp(1.45rem, 6.8vw, 1.85rem);
+    line-height: 1.1;
   }
   .hero-copy {
-    margin: 14px auto 0;
-    font-size: clamp(0.92rem, 3.5vw, 1rem);
+    margin: 10px auto 0;
+    font-size: 0.85rem;
   }
   .hero-kicker {
-    font-size: clamp(0.7rem, 2.4vw, 0.78rem);
+    font-size: 0.68rem;
   }
   .hero-actions {
     align-items: stretch;
     flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
   }
   .hero-actions .btn,
   .hero-actions .magic-button {
     width: 100%;
   }
   .snap-block {
-    padding: 76px 0;
+    padding: 28px 0;
   }
   .promise-section {
-    padding: 72px 0;
+    padding: 24px 0;
+  }
+  .snap-aside {
+    font-size: 0.85rem !important;
+    line-height: 1.5;
+    margin-top: 8px !important;
+  }
+  .snap-copy > p:not(.section-label),
+  .portfolio-head p:not(.section-label),
+  .promise-neon-card p:not(.section-label) {
+    font-size: 0.85rem !important;
+    line-height: 1.5;
+    margin-top: 8px;
   }
   .text-reveal,
   .snap-title,
@@ -1310,62 +1324,63 @@
   .process-snap-grid .snap-title,
   .promise-neon-card .text-reveal,
   .promise-neon-card .snap-title {
-    font-size: 2.55rem;
-    line-height: .98;
+    font-size: clamp(1.4rem, 5.5vw, 1.7rem);
+    line-height: 1.1;
   }
   .portfolio-section {
-    padding: 78px 0;
+    padding: 32px 0;
   }
   .portfolio-image-wrap,
   .portfolio-card--2 .portfolio-image-wrap,
   .portfolio-card--3 .portfolio-image-wrap {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 16 / 9;
   }
   .portfolio-mini-hero {
     inset: 12px;
-    gap: 10px;
+    gap: 8px;
     transform: none;
   }
   .portfolio-mini-topbar {
-    min-height: 28px;
-    padding: 5px 8px;
+    min-height: 24px;
+    padding: 4px 6px;
   }
   .portfolio-mini-brand {
-    gap: 5px;
+    gap: 4px;
   }
   .portfolio-mini-logo {
-    width: 12px;
-    height: 12px;
-    max-width: 12px;
-    max-height: 12px;
+    width: 10px;
+    height: 10px;
+    max-width: 10px;
+    max-height: 10px;
   }
   .portfolio-mini-service {
     display: none;
   }
   .portfolio-mini-body {
     align-self: end;
-    max-width: 86%;
+    max-width: 90%;
   }
   .portfolio-mini-body h4 {
     max-width: 12ch;
-    font-size: clamp(1.75rem, 10vw, 2.6rem);
+    font-size: clamp(1.4rem, 8vw, 2.1rem);
   }
   .portfolio-mini-actions {
-    gap: 6px;
+    gap: 4px;
   }
   .portfolio-mini-button {
-    min-height: 30px;
-    padding: 0 10px;
+    min-height: 26px;
+    padding: 0 8px;
+    font-size: 0.75rem;
   }
   .portfolio-info h3 {
-    font-size: 1.55rem;
+    font-size: 1.35rem;
     letter-spacing: -.03em;
   }
   .portfolio-info p {
-    font-size: .95rem;
+    font-size: 0.88rem;
   }
   .case-showcase {
-    width: min(250px, 78vw);
+    width: min(220px, 72vw);
   }
 }
 
@@ -1721,6 +1736,19 @@
   .sistemas-pie-legend {
     grid-template-columns: 1fr;
   }
+  .neuron-web {
+    transform: none !important;
+    filter: none !important;
+    opacity: 0.3 !important;
+  }
+  .neuron-web path {
+    animation: none !important;
+    stroke-width: 0.8 !important;
+    stroke-dasharray: none !important;
+  }
+  .neuron-speck, .atom-orbits, .neuron-aura {
+    display: none !important;
+  }
 }
 
 /* ============================================================
@@ -2046,6 +2074,8 @@
   filter: blur(38px);
   opacity: .78;
   transform: translateZ(0);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
 }
 
 .case-phone-stage {
@@ -2522,4 +2552,125 @@
 p.text-animate,
 .text-animate.sistemas-complement {
   display: block;
+}
+
+/* Orbiting Circles native styles */
+.orbiting-circles-container {
+  position: relative;
+  display: flex;
+  height: clamp(400px, 42vw, 500px);
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  margin-top: 40px;
+}
+
+.orbiting-circles-title {
+  pointer-events: none;
+  white-space: pre-wrap;
+  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.1));
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-align: center;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  z-index: 5;
+  position: relative;
+}
+
+.orbiting-circles-path {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.orbiting-circles-path circle {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1px;
+}
+
+.orbiting-circle-item {
+  position: absolute;
+  display: flex;
+  transform-gpu: translate3d(0, 0, 0);
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  z-index: 2;
+  transition: background-color 0.3s;
+  animation: orbit calc(var(--duration) * 1s) linear infinite;
+  animation-delay: calc(var(--delay) * 1000ms);
+  /* Reason: MUI icons usam font-size (1em = 24px) para definir width/height. */
+  font-size: 1.1rem;
+}
+
+.orbiting-circle-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--cyan);
+}
+
+/* Reason: MUI icons são <svg> com width/height: 1em. Sobrescrevemos para
+   garantir tamanho fixo em vez de escalar com font-size. */
+.orbiting-circle-item svg,
+.orbiting-circle-item .MuiSvgIcon-root {
+  width: 1em !important;
+  height: 1em !important;
+  color: inherit;
+}
+
+.orbiting-circle-center {
+  position: absolute;
+  z-index: 3;
+  width: 56px;
+  height: 56px;
+  background: radial-gradient(circle, rgba(159, 234, 255, 0.25) 0%, rgba(124, 92, 255, 0.1) 100%);
+  border: 1.5px solid var(--cyan);
+  box-shadow: 0 0 30px rgba(159, 234, 255, 0.4);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  font-size: 1.6rem;
+}
+
+.orbiting-circle-center svg,
+.orbiting-circle-center .MuiSvgIcon-root {
+  width: 1em !important;
+  height: 1em !important;
+  color: var(--cyan);
+}
+
+.orbiting-circle-reverse {
+  animation-direction: reverse;
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateY(calc(var(--radius) * 1px)) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateY(calc(var(--radius) * 1px)) rotate(-360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .orbiting-circles-container {
+    height: 360px;
+  }
 }
