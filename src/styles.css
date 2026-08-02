@@ -165,9 +165,10 @@ img { display: block; max-width: 100%; }
   gap: 12px;
 }
 
-/* Reason: logo nova é wordmark horizontal (proporção ~3.8:1), não mais um cubo quadrado */
+/* Reason: logo nova é wordmark horizontal (proporção ~3.8:1), não mais um cubo quadrado.
+   +60% em relação à versão anterior (520px → 832px) pra dominar a hero. */
 .hero-logo-hero img {
-  width: min(520px, 82vw);
+  width: min(832px, 94vw);
   height: auto;
   display: block;
 }
@@ -239,13 +240,18 @@ img { display: block; max-width: 100%; }
 
 
 .hero-kicker {
+  position: absolute;
+  top: calc(var(--header-height) + 18px);
+  left: 50%;
+  transform: translateX(-50%);
   margin: 0;
   color: #e8e8e8;
   font-family: "Mango Grotesque", "Sora", sans-serif;
-  font-size: clamp(.78rem, 1.2vw, .95rem);
+  font-size: clamp(.62rem, .9vw, .8rem);
   font-weight: 700;
-  letter-spacing: .28em;
+  letter-spacing: .3em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .section-label {
@@ -888,12 +894,18 @@ section.block {
     font-size: 0.85rem;
   }
   .hero-kicker {
-    max-width: 100%;
-    padding-inline: 4px;
-    font-size: .6rem;
-    letter-spacing: .16em;
+    position: absolute;
+    top: calc(var(--header-height) + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 92vw;
+    padding-inline: 8px;
+    font-size: .55rem;
+    letter-spacing: .2em;
     line-height: 1.4;
-    text-wrap: balance;
+    white-space: normal;
+    text-align: center;
   }
   .hero-logo-hero {
     margin: 10px auto 16px;

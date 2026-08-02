@@ -1267,8 +1267,8 @@
 
 @media (max-width: 560px) {
   .hero {
-    min-height: auto;
-    padding: calc(var(--header-height) + 12px) 0 24px;
+    min-height: max(600px, calc(100dvh - 76px));
+    padding: calc(var(--header-height) + 12px) 0 clamp(56px, 10vw, 80px);
   }
   .hero-content {
     text-align: center;

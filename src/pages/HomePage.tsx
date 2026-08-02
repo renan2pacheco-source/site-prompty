@@ -133,8 +133,8 @@ export function HomePage() {
   return (
     <div className="page-snap">
       <section className="hero hero-fade" id="hero">
+        <p className="hero-kicker">assessoria de tecnologia, marketing e IA</p>
         <div className="container hero-content hero-centered">
-          <p className="hero-kicker">assessoria de tecnologia, marketing e IA</p>
           <div className="hero-logo-hero">
             <img src={`${BASE}logo-keycap.webp`} alt="Prompty" />
           </div>
