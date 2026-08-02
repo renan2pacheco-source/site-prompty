@@ -137,7 +137,6 @@ export function HomePage() {
           <p className="hero-kicker">assessoria de tecnologia, marketing e IA</p>
           <div className="hero-logo-hero">
             <img src={`${BASE}logo-keycap.webp`} alt="Prompty" />
-            <span className="hero-logo-text">prompty</span>
           </div>
           <div className="hero-scroll-indicator">
             <span className="scroll-text">Role para explorar</span>

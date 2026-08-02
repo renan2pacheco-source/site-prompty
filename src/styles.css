@@ -165,22 +165,11 @@ img { display: block; max-width: 100%; }
   gap: 12px;
 }
 
+/* Reason: logo nova é wordmark horizontal (proporção ~3.8:1), não mais um cubo quadrado */
 .hero-logo-hero img {
-  width: min(360px, 70vw);
+  width: min(520px, 82vw);
   height: auto;
   display: block;
-  filter: drop-shadow(0 0 30px rgba(159, 234, 255, .18));
-}
-
-.hero-logo-text {
-  font-family: Manrope, Inter, system-ui, sans-serif;
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  color: var(--text);
-  text-transform: lowercase;
-  opacity: 0.95;
-  margin-top: 4px;
 }
 
 /* Indicador de scroll animado */
@@ -909,11 +898,6 @@ section.block {
   .hero-logo-hero {
     margin: 10px auto 16px;
     gap: 8px;
-  }
-  .hero-logo-text {
-    font-size: 1.15rem;
-    letter-spacing: 0.12em;
-    margin-top: 2px;
   }
   .conversion-band {
     align-items: stretch;
