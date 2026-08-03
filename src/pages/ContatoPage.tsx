@@ -8,7 +8,7 @@ export function ContatoPage() {
     <div className="container page-shell">
       <section className="page-hero contact-hero" data-reveal>
         <p className="section-label">Contato</p>
-        <h1>Vamos entender juntos onde sua marca quer chegar.</h1>
+        <h1>Vamos entender juntos onde sua marca quer <span className="destaque">chegar</span>.</h1>
         <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.35} highlightWords={["ouvir", "caminhar"]}>
           {`A primeira conversa é só para ouvir — sem proposta pronta, sem empurra. Vemos o cenário, você vê se faz sentido caminhar junto.`}
         </TextAnimate>

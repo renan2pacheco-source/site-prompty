@@ -29,10 +29,9 @@ codigo/
 - Build: `npm run build` antes de declarar pronto
 
 ## 🚨 REGRAS DE DEPLOY (NUNCA VIOLAR)
-- **Único remote**: `origin → renan2pacheco-source/site-prompty.git`
+- **Deploy via rsync para o HP** (100.69.104.48) — ver `DEPLOY.md`
+- **Único remote**: `origin → renan2pacheco-source/site-prompty.git` (código)
 - **`base` no vite.config.ts**: `/site-prompty/` — NUNCA mude
-- **URL final**: `https://renan2pacheco-source.github.io/site-prompty/`
-- **GitHub Actions** faz o deploy automático no push pra `main`
-- **NUNCA faça deploy manual** — não crie script, não dê push em gh-pages
-- **NUNCA crie outro remote** — se existir outro remote, remova
+- **URL final**: `https://renan.tail2cc117.ts.net/site-prompty/`
+- **NUNCA use GitHub Pages** — não faça push em gh-pages, não reative o workflow antigo
 - **DEPLOY.md** no projeto tem todos os detalhes

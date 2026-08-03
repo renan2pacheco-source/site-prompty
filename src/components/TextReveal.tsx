@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from "react";
 interface TextRevealProps {
   children: string;
   className?: string;
+  highlightWords?: string[];
 }
 
-export function TextReveal({ children, className }: TextRevealProps) {
+export function TextReveal({ children, className, highlightWords }: TextRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [revealed, setRevealed] = useState(false);
 
@@ -36,7 +37,10 @@ export function TextReveal({ children, className }: TextRevealProps) {
     return () => observer.disconnect();
   }, []);
 
-  const words = children.split(" ");
+  // Reason: split que preserva pontuação colada na palavra (ex.: "digital.").
+  // Regex captura palavras com sinais gráficos/opção sem dividir.
+  const tokens = children.match(/[\wÀ-ÿ-]+(?:[.,;:!?¿¡"')]*)|[^\wÀ-ÿ]+/g) ?? children.split(" ");
+  const lowered = new Set((highlightWords ?? []).map((w) => w.toLowerCase()));
 
   return (
     <div
@@ -44,16 +48,39 @@ export function TextReveal({ children, className }: TextRevealProps) {
       className={`text-reveal ${className ?? ""}`}
       data-revealed={revealed ? "true" : "false"}
     >
-      {words.map((word, index) => (
-        <span
-          key={`${word}-${index}`}
-          className="text-reveal-word"
-          style={{ "--reveal-delay": `${index * 30}ms` } as React.CSSProperties}
-        >
-          <span className="text-reveal-word-base">{word}</span>
-          <span className="text-reveal-word-fill">{word}</span>
-        </span>
-      ))}
+      {tokens.map((word, index) => {
+        const cleaned = word
+          .trim()
+          .toLowerCase()
+          .replace(/[.,;:!?¿¡"')]+$/, "")
+          .replace(/^["'¿¡(]+/, "");
+        const isHighlight = lowered.has(cleaned);
+        const delay = `${index * 30}ms`;
+        if (isHighlight) {
+          return (
+            <span
+              key={`${word}-${index}`}
+              className="text-reveal-word"
+              style={{ "--reveal-delay": delay } as React.CSSProperties}
+            >
+              <span className="text-reveal-word-base">{word}</span>
+              <span className="text-reveal-word-fill">
+                <span className="destaque">{word}</span>
+              </span>
+            </span>
+          );
+        }
+        return (
+          <span
+            key={`${word}-${index}`}
+            className="text-reveal-word"
+            style={{ "--reveal-delay": delay } as React.CSSProperties}
+          >
+            <span className="text-reveal-word-base">{word}</span>
+            <span className="text-reveal-word-fill">{word}</span>
+          </span>
+        );
+      })}
     </div>
   );
 }

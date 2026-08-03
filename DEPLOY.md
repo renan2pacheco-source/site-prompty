@@ -1,31 +1,42 @@
 # 🚀 Deploy — Prompty
 
 ## Stack
-**GitHub Pages** via **GitHub Actions** (automático).
+**Servidor pessoal (HP ProLiant)** via **rsync** manual ou automatizado.
+
+- **URL oficial**: `https://renan.tail2cc117.ts.net/site-prompty/`
+- **Tunnel**: Tailscale Funnel → `localhost:443` (nginx) → `/var/www/html/site-prompty/`
+- **HP**: `100.69.104.48` (renan)
 
 ## Como funciona
-Toda vez que você fizer **push na branch `main`**, o GitHub Actions:
-1. Builda com `npm run build`
-2. Faz upload do `dist/` pro Pages
-3. Publica em `https://renan2pacheco-source.github.io/site-prompty/`
+O agente (ou você) roda localmente:
+
+```bash
+cd "/home/renan/Área de trabalho/Segundo cérebro/04-Projetos/00-DEV/Prompty v2/codigo"
+npm run build
+rsync -avz --delete dist/ renan@100.69.104.48:/var/www/html/site-prompty/
+```
+
+O nginx do HP (config em `/etc/nginx/sites-enabled/fokus-tailscale`) já tem o
+`location /site-prompty/` apontando para esse path, então não precisa reload.
 
 ## 🔒 Regras ABSOLUTAS (pro OpenCode)
-- **NUNCA mude o `base` no `vite.config.ts`**. É `/site-prompty/` e ponto final.
-- **NUNCA faça deploy manual** — não crie script de deploy, não dê push em gh-pages na mão.
-- **NUNCA crie outro remote** — o único remote é `origin → site-prompty.git`.
-- **Se o deploy falhar**, verifique o Actions no GitHub, não invente outra forma de subir.
+- **NUNCA mexa no `vite.config.ts` → `base`**. É `/site-prompty/` e ponto final. Mudou,
+  quebra o tunnel e o GitHub Pages antigo (se voltar).
+- **NUNCA faça push pra `gh-pages` na mão** — não tem mais Pages, é só ruído.
+- **NUNCA faça `npm run deploy` ou similar** — o fluxo é build + rsync, sempre.
+- **NUNCA crie outro remote** — o `origin` aponta pro repositório, mas o deploy
+  é rsync pro HP, não push.
+- **Se o deploy falhar**, verifique (a) ssh key no HP, (b) path existe
+  (`/var/www/html/site-prompty`), (c) nginx config (`fokus-tailscale`).
 
-## Deploy manual (emergência)
-Se precisar forçar um deploy sem fazer push no código:
+## Verificação pós-deploy
 ```bash
-# Vá no GitHub > Actions > "Deploy to GitHub Pages" > Run workflow
+curl -sI https://renan.tail2cc117.ts.net/site-prompty/ | head -3
+curl -s https://renan.tail2cc117.ts.net/site-prompty/ | grep -c "Instrument+Serif"
+# Deve ser 1 (presença da fonte nova no HTML)
 ```
 
-## CSP e Headers
-O GitHub Pages não permite headers HTTP personalizados. Se um dia mudar de hospedagem, configure:
-```
-Content-Security-Policy: default-src 'self'; img-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests
-Referrer-Policy: strict-origin-when-cross-origin
-X-Content-Type-Options: nosniff
-Permissions-Policy: camera=(), microphone=(), geolocation=()
-```
+## Migrar de volta para GitHub Pages (se precisar)
+1. Restaurar `.github/workflows/deploy.yml` do git
+2. Push na `main` — Actions cuida do resto
+3. Atualizar o tunnel/nginx para fazer proxy reverso para `renan2pacheco-source.github.io/site-prompty/`

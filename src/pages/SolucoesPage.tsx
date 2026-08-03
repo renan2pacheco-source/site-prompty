@@ -18,7 +18,7 @@ export function SolucoesPage() {
       <section className="page-hero" data-reveal>
         <h1 className="sr-only">O que entregamos</h1>
         <p className="section-label">O que entregamos</p>
-        <TextReveal>Três frentes que operamos junto com você, todos os dias.</TextReveal>
+        <TextReveal highlightWords={["clareza", "operação", "dias"]}>Três frentes que operamos junto com você, todos os dias.</TextReveal>
         <TextAnimate
           as="p"
           by="word"

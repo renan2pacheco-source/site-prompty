@@ -49,7 +49,7 @@
 .page-hero h1 {
   max-width: 900px;
   margin-top: 16px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 5.6rem);
   line-height: .92;
   letter-spacing: -.035em;
@@ -109,7 +109,7 @@
 .snap-copy { max-width: 860px; }
 .snap-copy h2 {
   margin-top: 14px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.8rem, 6vw, 5rem);
   line-height: .94;
   letter-spacing: -.035em;
@@ -141,7 +141,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 .34em;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 5.6rem);
   font-weight: 700;
   line-height: .94;
@@ -152,7 +152,7 @@
   max-width: 980px;
   margin-top: 16px;
   display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 5.6rem);
   font-weight: 700;
   line-height: .94;
@@ -218,7 +218,7 @@
 .portfolio-head .snap-title {
   margin-top: 0;
   max-width: 860px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(3rem, 6vw, 5rem);
   font-weight: 700;
   line-height: .94;
@@ -414,11 +414,11 @@
 .portfolio-mini-title {
   max-width: 12ch;
   margin: 0;
-  font-family: Manrope, Inter, system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.45rem, 3.15vw, 3.15rem);
-  font-weight: 950;
+  font-weight: 700;
   line-height: .9;
-  letter-spacing: -.055em;
+  letter-spacing: -.04em;
   text-transform: uppercase;
   text-wrap: balance;
   text-shadow: 0 18px 60px rgba(0,0,0,.58);
@@ -612,9 +612,9 @@
 }
 
 .portfolio-info h3 {
-  font-family: Manrope, Inter, system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: 2rem;
-  font-weight: 900;
+  font-weight: 700;
   line-height: .95;
   letter-spacing: -.04em;
   text-transform: uppercase;
@@ -688,7 +688,7 @@
 .editorial-grid h2,
 .promise-box h2 {
   margin-top: 14px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2.8rem, 6vw, 5rem);
   line-height: .94;
   letter-spacing: -.035em;
@@ -745,7 +745,7 @@
 
 .process-item span {
   color: var(--cyan);
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 2.6rem;
   line-height: 1;
 }
@@ -773,12 +773,6 @@
 }
 
 .promise-wrap { max-width: 1020px; }
-
-.promise-stage {
-  position: relative;
-  isolation: isolate;
-  z-index: 0;
-}
 
 /* ============================================================
    Before/After Section — substitui a galeria de fotos.
@@ -887,26 +881,6 @@
   }
 }
 
-.promise-plasma {
-  inset: -7% 5% -7%;
-  border-radius: calc(var(--radius) + 12px);
-  opacity: 0.28;
-  filter: blur(22px);
-  mix-blend-mode: normal;
-  transform: scale(var(--plasma-scale, 1));
-  will-change: auto;
-}
-
-.promise-plasma::before {
-  inset: -7% -4%;
-  opacity: 0.58;
-  animation: none;
-}
-
-.promise-plasma::after {
-  display: none;
-}
-
 .promise-neon-card {
   width: 100%;
   position: relative;
@@ -923,7 +897,7 @@
 .promise-neon-card h2 {
   max-width: 860px;
   margin: 16px auto 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.9rem, 4vw, 2.8rem);
   line-height: .95;
   letter-spacing: -.035em;
@@ -1654,7 +1628,7 @@
 }
 
 .sistemas-pie-pct {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 28px;
   font-weight: 600;
   fill: var(--cyan);
@@ -2425,7 +2399,7 @@
 .process-track-node-num {
   position: relative;
   z-index: 1;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--text);
@@ -2511,13 +2485,23 @@
 
 /* ============================================================
    Destaque (copy premium) — palavras de maior impacto dentro de
-   parágrafos. Cor sólida cyan da paleta + negrito.
+   parágrafos. Serif itálica Instrument Serif + underline sutil;
+   o gesto editorial brutalista que diferencia o texto da Prompty.
    ============================================================ */
 .destaque {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
   color: #9feaff;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   white-space: normal;
+  font-size: 1.08em;
+  line-height: 0.9;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 92%;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
 }
 
 /* ============================================================

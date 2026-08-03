@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 
 import { NeonGradientCard } from "../components/NeonGradientCard";
-import { Plasma } from "../components/Plasma";
 import { ProcessTimeline } from "../components/ProcessTimeline";
 import { RainbowButton } from "../components/RainbowButton";
 import { ScrollyCaseShowcase } from "../components/ScrollyCaseShowcase";
@@ -171,7 +170,7 @@ export function HomePage() {
             duration={0.35}
             startOnView
             className="snap-aside"
-            highlightWords={["compara", "confiança", "nem", "começa"]}
+            highlightWords={["confiança", "começa"]}
           >
             {`Antes de comparar preço, o cliente compara confiança. Se a marca não mostra isso nos primeiros segundos, a conversa nem começa.`}
           </TextAnimate>
@@ -200,7 +199,7 @@ export function HomePage() {
               delay={0.3}
               duration={0.35}
               startOnView
-              highlightWords={["moderno", "filtra", "prepara"]}
+              highlightWords={["moderna", "filtra", "prepara"]}
             >
               {`Um site moderno te coloca à frente da concorrência, filtra os clientes certos e os prepara para a equipe de vendas.`}
             </TextAnimate>
@@ -275,7 +274,7 @@ export function HomePage() {
               duration={0.35}
               startOnView
               className="snap-aside"
-              highlightWords={["scroll", "curiosidade", "gatilhos", "olhar"]}
+              highlightWords={["parar", "olhar"]}
             >
               {`Nas redes, o design precisa parar o scroll. Contraste, ritmo e hierarquia criam curiosidade e fazem a pessoa querer olhar de novo.`}
             </TextAnimate>
@@ -305,7 +304,8 @@ export function HomePage() {
               delay={0.3}
               duration={0.35}
               startOnView
-              highlightWords={["ajustar"]}
+              className="snap-aside"
+              highlightWords={["Imersão", "Construção", "Operação"]}
             >
               {`Um processo enxuto onde entramos no seu contexto, montamos a estrutura com você do lado e ficamos acompanhando para ajustar o que precisa.`}
             </TextAnimate>
@@ -321,7 +321,6 @@ export function HomePage() {
       <section className="snap-block is-center promise-section">
         <div className="container promise-wrap">
           <div className="promise-stage">
-            <Plasma color="#9feaff" opacity={0.24} scale={0.96} mouseInteractive={false} className="promise-plasma" />
             <NeonGradientCard className="promise-neon-card" borderRadius={34}>
               <p className="section-label">Próximo passo</p>
               <TextAnimate
@@ -342,7 +341,8 @@ export function HomePage() {
                 delay={0.3}
                 duration={0.35}
                 startOnView
-                highlightWords={["presença", "design", "operação", "valor"]}
+                className="snap-aside"
+                highlightWords={["presença", "operação", "valor"]}
               >
                 {`A Prompty entra para organizar presença, design e operação digital. Você continua no que sabe fazer melhor: entregar valor ao cliente.`}
               </TextAnimate>
