@@ -854,9 +854,9 @@ section.block {
   .brand-logo { height: 44px; }
   .header-actions-wrap { gap: 16px; }
   .header-nav { gap: 14px; }
-  .header-nav a { font-size: .80rem; padding: 6px 0; }
+  .header-nav a { font-size: .85rem; padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; }
   .btn-header-cta { display: none; }
-  .hero { min-height: max(720px, calc(100dvh - 76px)); }
+  .hero { min-height: max(560px, calc(100dvh - 76px)); }
   .solution-item { grid-template-columns: 1fr; }
   .pricing-stage { padding-top: 128px; }
   .pricing-spotlight { --lamp-w: 116px; height: 240px; }
@@ -883,46 +883,57 @@ section.block {
   .icon-center svg { width: 22px; height: 22px; }
 }
 
-@media (max-width: 560px) {
-  :root { --header-height: 68px; }
+@media (max-width: 640px) {
+  :root { --header-height: 64px; }
   .container {
-    width: min(100% - 28px, 1160px);
+    width: min(100% - 24px, 1160px);
   }
   .site-header {
     min-height: var(--header-height);
-    padding: 0 14px;
+    padding: 0 12px;
   }
+  .brand-logo { height: 38px; }
   .header-actions-wrap {
     min-width: 0;
+    gap: 12px;
   }
   .header-nav {
-    gap: 9px;
+    gap: 12px;
   }
   .header-nav a {
-    font-size: .72rem;
-    letter-spacing: -.01em;
+    font-size: 0.82rem;
+    letter-spacing: -.005em;
+    padding: 8px 2px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
   .btn {
-    min-height: 40px;
-    padding-inline: 16px;
-    font-size: 0.85rem;
+    min-height: 44px;
+    padding-inline: 18px;
+    font-size: 0.88rem;
+  }
+  .hero {
+    min-height: auto;
+    padding: calc(var(--header-height) + 24px) 0 36px;
   }
   .hero-kicker {
-    position: absolute;
-    top: calc(var(--header-height) + 12px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: 92vw;
-    padding-inline: 8px;
-    font-size: .55rem;
-    letter-spacing: .2em;
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: auto;
+    max-width: 100%;
+    margin-bottom: 12px;
+    padding-inline: 0;
+    font-size: 0.75rem;
+    letter-spacing: .12em;
     line-height: 1.4;
     white-space: normal;
     text-align: center;
   }
   .hero-logo-hero {
-    margin: 10px auto 16px;
+    margin: 8px auto 16px;
     gap: 8px;
   }
   .conversion-band {

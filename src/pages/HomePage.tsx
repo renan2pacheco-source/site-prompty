@@ -1,12 +1,10 @@
-import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 
 import { NeonGradientCard } from "../components/NeonGradientCard";
 import { ProcessTimeline } from "../components/ProcessTimeline";
 import { RainbowButton } from "../components/RainbowButton";
-import { ScrollyCaseShowcase } from "../components/ScrollyCaseShowcase";
-import { ShimmerButton } from "../components/ShimmerButton";
 import { SistemasEmProducao } from "../components/SistemasEmProducao";
+import { StackCloud } from "../components/StackCloud";
 import { TextAnimate } from "../components/TextAnimate";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
@@ -17,113 +15,6 @@ const process = [
   ["02", "Arquitetura", "Organizamos mensagem, jornada e pontos de conversa antes de desenhar qualquer tela."],
   ["03", "Construção", "Construímos a presença premium com você do lado, validando o que faz sentido."],
   ["04", "Operação", "Acompanhamos a operação ao vivo e ajustamos o que precisa para ela continuar funcionando."],
-] as const;
-
-const portfolioCases = [
-  {
-    id: "imob",
-    image: `${BASE}cases/01-imob.webp`,
-    brand: "Residere",
-    brandShort: "Residere",
-    headline: "Viver acima do padrão, vender acima do ticket.",
-    ctaLabel: "Agendar visita",
-    phoneImage: `${BASE}social-feed/strategy.webp`,
-    handle: "prompty",
-    caption: "Estratégia visual para fazer a marca parar de ser só mais uma no feed.",
-    postLabel: "Estratégia",
-    stats: "2.8k curtidas",
-    accent: "#9feaff",
-    navIcon: "home",
-    topTag: "Imobiliário",
-    category: "Websites modernos",
-    serviceLabel: "Websites modernos",
-    miniHeadline: "Sites que vendem antes da primeira conversa.",
-    primaryAction: "Ver landing",
-    secondaryAction: "Briefing",
-    logoSrc: `${BASE}logos/residere-mark.png`,
-    brandDisplay: "Residere",
-    heroFont: "realestate",
-    buttonStyle: "realestate",
-    tone: "webstudio",
-  },
-  {
-    id: "food",
-    image: `${BASE}cases/02-food.webp`,
-    brand: "Bom Burger",
-    brandShort: "Bom Burger",
-    headline: "Bons momentos, sempre — do cardápio ao delivery.",
-    ctaLabel: "Reservar mesa",
-    phoneImage: `${BASE}social-feed/attention.webp`,
-    handle: "prompty",
-    caption: "Design que prende atenção antes da pessoa decidir continuar rolando.",
-    postLabel: "Atenção",
-    stats: "3.4k curtidas",
-    accent: "#f5a623",
-    navIcon: "fork",
-    topTag: "Gastronomia",
-    category: "Identidade visual",
-    serviceLabel: "Identidade visual",
-    miniHeadline: "Burger artesanal com marca de respeito.",
-    primaryAction: "Ver cardápio",
-    secondaryAction: "Delivery",
-    logoSrc: `${BASE}logos/bom-burger-mark.png`,
-    brandDisplay: "Bom Burger",
-    heroFont: "burger",
-    buttonStyle: "burger",
-    tone: "brandpack",
-  },
-  {
-    id: "fit",
-    image: `${BASE}cases/03-fit.webp`,
-    brand: "Vértice",
-    brandShort: "Vértice",
-    headline: "Disciplina, foco, constância. Resultados reais.",
-    ctaLabel: "Matricule-se",
-    phoneImage: `${BASE}social-feed/communication.webp`,
-    handle: "prompty",
-    caption: "Negócio bom também precisa comunicar bem. Visual é presença de marca.",
-    postLabel: "Comunicação",
-    stats: "1.9k curtidas",
-    accent: "#a78bfa",
-    navIcon: "dumbbell",
-    topTag: "Fitness",
-    category: "Social media kit",
-    serviceLabel: "Social media kit",
-    miniHeadline: "Treino forte. Presença mais forte ainda.",
-    primaryAction: "Começar treino",
-    secondaryAction: "Planos",
-    logoSrc: `${BASE}logos/vertice-mark.png`,
-    brandDisplay: "Vértice",
-    heroFont: "fitness",
-    buttonStyle: "fitness",
-    tone: "socialkit",
-  },
-  {
-    id: "eyes",
-    image: `${BASE}cases/04-eyes.webp`,
-    brand: "Lente",
-    brandShort: "Lente",
-    headline: "Enxergue o que realmente importa para o seu cliente.",
-    ctaLabel: "Ver coleção",
-    phoneImage: `${BASE}social-feed/visibility.webp`,
-    handle: "prompty",
-    caption: "Quem não é visto não é lembrado. Social media precisa ter impacto.",
-    postLabel: "Visibilidade",
-    stats: "4.1k curtidas",
-    accent: "#f8d77b",
-    navIcon: "glasses",
-    topTag: "Eyewear",
-    category: "Campanhas e anúncios",
-    serviceLabel: "Campanhas e anúncios",
-    miniHeadline: "Óculos com precisão, leveza e estilo.",
-    primaryAction: "Ver coleção",
-    secondaryAction: "Consulta",
-    logoSrc: `${BASE}logos/lente-mark.png`,
-    brandDisplay: "Lente",
-    heroFont: "optical",
-    buttonStyle: "optical",
-    tone: "campaign",
-  },
 ] as const;
 
 export function HomePage() {
@@ -177,109 +68,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="snap-block portfolio-section">
-        <div className="container portfolio-wrap">
-          <div className="portfolio-head">
-            <p className="section-label">Portfólio</p>
-            <TextAnimate
-              as="h2"
-              by="word"
-              animation="fadeIn"
-              delay={0}
-              duration={0.35}
-              startOnView
-              className="snap-title"
-            >
-              {`O cliente precisa entender o valor da sua marca antes da primeira conversa.`}
-            </TextAnimate>
-            <TextAnimate
-              as="p"
-              by="word"
-              animation="fadeIn"
-              delay={0.3}
-              duration={0.35}
-              startOnView
-              highlightWords={["moderna", "filtra", "prepara"]}
-            >
-              {`Um site moderno te coloca à frente da concorrência, filtra os clientes certos e os prepara para a equipe de vendas.`}
-            </TextAnimate>
-          </div>
-
-          <div className="portfolio-grid">
-            {portfolioCases.map((item, index) => (
-              <article
-                className={`portfolio-card portfolio-card--${index + 1} portfolio-card--${item.tone}`}
-                key={item.id}
-                style={{ "--portfolio-accent": item.accent } as CSSProperties}
-                data-reveal
-              >
-                <a href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer" aria-label={`Conversar sobre um projeto como ${item.brand}`}>
-                  <div className="portfolio-image-wrap">
-                    <img src={item.image} alt={`Projeto ${item.brand}`} loading={index === 0 ? "eager" : "lazy"} />
-                    <div className="portfolio-mini-hero" aria-hidden="true">
-                      <header className="portfolio-mini-topbar">
-                        <span className="portfolio-mini-brand">
-                          <img className="portfolio-mini-logo" src={item.logoSrc} alt="" />
-                          {item.brandDisplay}
-                        </span>
-                        <span className="portfolio-mini-service">{item.serviceLabel}</span>
-                      </header>
-
-                      <div className="portfolio-mini-body">
-                        <h4 className={`portfolio-mini-title portfolio-mini-title--${item.heroFont}`}>{item.miniHeadline}</h4>
-                        <div className="portfolio-mini-actions">
-                          <span className={`portfolio-mini-button portfolio-mini-button--primary portfolio-mini-button--${item.buttonStyle}`}>
-                            {item.primaryAction}
-                          </span>
-                          <span className={`portfolio-mini-button portfolio-mini-button--ghost portfolio-mini-button--${item.buttonStyle}`}>
-                            {item.secondaryAction}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="portfolio-info">
-                    <span>{item.serviceLabel}</span>
-                    <h3>{item.brand}</h3>
-                    <p>{item.headline}</p>
-                  </div>
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="snap-block is-right iphone-support-section">
-        <div className="container snap-grid">
-          <ScrollyCaseShowcase slides={portfolioCases} />
-          <div className="snap-copy">
-            <p className="section-label">Mídias sociais</p>
-            <TextAnimate
-              as="h2"
-              by="word"
-              animation="fadeIn"
-              delay={0}
-              duration={0.35}
-              startOnView
-              className="snap-title"
-            >
-              {`Design que para o scroll e faz a pessoa querer olhar de novo.`}
-            </TextAnimate>
-            <TextAnimate
-              as="p"
-              by="word"
-              animation="fadeIn"
-              delay={0.3}
-              duration={0.35}
-              startOnView
-              className="snap-aside"
-              highlightWords={["parar", "olhar"]}
-            >
-              {`Nas redes, o design precisa parar o scroll. Contraste, ritmo e hierarquia criam curiosidade e fazem a pessoa querer olhar de novo.`}
-            </TextAnimate>
-          </div>
-        </div>
+      <section className="snap-block is-center stack-cloud-section">
+        <StackCloud />
       </section>
 
       <section className="snap-block is-left process-section">

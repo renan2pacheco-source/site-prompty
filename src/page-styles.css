@@ -70,9 +70,23 @@
   min-height: min(1000px, calc(100dvh + 120px));
   display: grid;
   place-items: center;
-  padding: clamp(96px, 12vh, 168px) 0;
+  padding: clamp(64px, 8vh, 168px) 0;
   scroll-margin-top: var(--header-height);
   isolation: isolate;
+}
+
+@media (max-width: 640px) {
+  .snap-block {
+    min-height: auto;
+    padding: 48px 0;
+  }
+  .snap-copy h2 {
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+  }
+  .snap-aside {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
 }
 
 .snap-block::before,
@@ -122,9 +136,8 @@
 }
 
 .home-impact {
-  background:
-    radial-gradient(circle at 16% 70%, rgba(124, 92, 255, .13), transparent 40%),
-    linear-gradient(to bottom, var(--bg), #070707);
+  /* Reason: fundo limpo sem glow de plasma — mantém só a profundidade escura */
+  background: linear-gradient(to bottom, var(--bg), #070707);
 }
 
 .snap-aside {
@@ -767,9 +780,8 @@
   padding: clamp(92px, 11vh, 140px) 0;
   content-visibility: visible;
   contain-intrinsic-size: auto;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(124, 92, 255, .07), transparent 34%),
-    linear-gradient(180deg, var(--bg), #070707 48%, var(--bg));
+  /* Reason: fundo sem glow de plasma — mantém só a profundidade */
+  background: linear-gradient(180deg, var(--bg), #070707 48%, var(--bg));
 }
 
 .promise-wrap { max-width: 1020px; }
@@ -942,9 +954,8 @@
 }
 
 .promise-section {
-  background:
-    radial-gradient(circle at 50% 32%, rgba(159, 234, 255, .1), transparent 34%),
-    linear-gradient(180deg, var(--bg), #070707 44%, var(--bg));
+  /* Reason: fundo limpo sem plasma — mobile */
+  background: linear-gradient(180deg, var(--bg), #070707 44%, var(--bg));
 }
 
 .promise-wrap {
