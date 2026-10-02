@@ -18,7 +18,7 @@ export function SolucoesPage() {
       <section className="page-hero" data-reveal>
         <h1 className="sr-only">O que entregamos</h1>
         <p className="section-label">O que entregamos</p>
-        <TextReveal highlightWords={["clareza", "operação", "dias"]}>Três frentes que operamos junto com você, todos os dias.</TextReveal>
+        <TextReveal highlightWords={["clareza", "operação", "resultado"]}>A estrutura digital para sua marca ganhar clareza, operação e resultado.</TextReveal>
         <TextAnimate
           as="p"
           by="word"
@@ -27,7 +27,7 @@ export function SolucoesPage() {
           duration={0.35}
           highlightWords={["clareza", "digital", "focar"]}
         >
-          {`Da clareza da marca até o que acontece depois que o lead chega — assumimos o lado digital para você focar no seu.`}
+          {`Organizamos como sua marca aparece, como o atendimento acontece e como você enxerga o que está funcionando — para você focar no que entrega melhor.`}
         </TextAnimate>
       </section>
 

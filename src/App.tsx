@@ -1,25 +1,11 @@
-import { lazy, Suspense, useEffect } from "react";
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { AnimatePresence } from "framer-motion";
+import { useEffect } from "react";
+import { BrowserRouter } from "react-router-dom";
 
-import { PageTransition } from "./components/PageTransition";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
-
-// Lazy-load das páginas — cada rota vira um bundle separado.
-// Reduz o initial bundle e melhora o TTI (Time To Interactive).
-const HomePage = lazy(() => import("./pages/HomePage").then((m) => ({ default: m.HomePage })));
-const SolucoesPage = lazy(() => import("./pages/SolucoesPage").then((m) => ({ default: m.SolucoesPage })));
-const InvestimentoPage = lazy(() => import("./pages/InvestimentoPage").then((m) => ({ default: m.InvestimentoPage })));
-const ContatoPage = lazy(() => import("./pages/ContatoPage").then((m) => ({ default: m.ContatoPage })));
+import { HomePage } from "./pages/HomePage";
 
 function RevealObserver() {
-  const location = useLocation();
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }, [location.pathname]);
-
   useEffect(() => {
     const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
 
@@ -69,40 +55,26 @@ function RevealObserver() {
       observer.disconnect();
       mutationObserver.disconnect();
     };
-  }, [location.pathname]);
+  }, []);
 
   return null;
 }
 
 function AppRoutes() {
-  const location = useLocation();
-
-  return (
-    <AnimatePresence mode="wait">
-      <PageTransition key={location.pathname}>
-        <Suspense fallback={<div className="page-loading" aria-hidden="true" />}>
-          <Routes location={location}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/solucoes" element={<SolucoesPage />} />
-            <Route path="/investimento" element={<InvestimentoPage />} />
-            <Route path="/contato" element={<ContatoPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </PageTransition>
-    </AnimatePresence>
-  );
+  return <HomePage />;
 }
 
 export default function App() {
   return (
-    <main className="wrap">
-      <SiteHeader />
-      <RevealObserver />
-      <AppRoutes />
-      <div className="container">
-        <SiteFooter />
-      </div>
-    </main>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "") || undefined}>
+      <main className="wrap">
+        <SiteHeader />
+        <RevealObserver />
+        <AppRoutes />
+        <div className="container">
+          <SiteFooter />
+        </div>
+      </main>
+    </BrowserRouter>
   );
 }

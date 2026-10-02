@@ -13,7 +13,7 @@
   --rainbow-4: hsl(230 100% 75%); --rainbow-5: hsl(195 100% 80%);
   --radius: 24px; --shadow: 0 34px 100px -50px rgba(0, 0, 0, 0.85);
   --header-height: 76px;
-  --font-display: "Space Grotesk", Manrope, system-ui, sans-serif;
+  --font-display: "Sora", Manrope, system-ui, sans-serif;
   --font-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -847,6 +847,13 @@ section.block {
 [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Conteúdo crítico permanece legível enquanto o reveal é preparado. */
+@media (prefers-reduced-motion: reduce), (max-width: 640px) {
+  [data-reveal] {
+    transition-duration: .45s;
+  }
 }
 
 @media (max-width: 900px) {

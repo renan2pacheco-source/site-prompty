@@ -32,9 +32,9 @@ export function InvestimentoPage() {
     <div className="container page-shell">
       <section className="page-hero" data-reveal>
         <p className="section-label">Investimento</p>
-        <h1>Três formas de <span className="destaque">trabalharmos</span> juntos.</h1>
+        <h1>Escolha o nível de <span className="destaque">estrutura</span> que sua marca precisa agora.</h1>
         <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.35} highlightWords={["presença", "operação", "maioria"]}>
-          {`O plano do meio é onde a maioria das marcas entra — começa com presença clara, vai até a operação rodando.`}
+          {`Começamos pelo gargalo mais importante e construímos a próxima camada com você: presença clara, atendimento conectado ou uma operação inteligente.`}
         </TextAnimate>
       </section>
 

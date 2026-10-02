@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 import { NeonGradientCard } from "../components/NeonGradientCard";
 import { ProcessTimeline } from "../components/ProcessTimeline";
 import { RainbowButton } from "../components/RainbowButton";
@@ -28,6 +26,11 @@ export function HomePage() {
           <div className="hero-logo-hero">
             <img src={`${BASE}logo-keycap.webp`} alt="Prompty" />
           </div>
+          <div className="hero-actions hero-actions--brand">
+            <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">
+              Falar no WhatsApp
+            </RainbowButton>
+          </div>
           <div className="hero-scroll-indicator">
             <span className="scroll-text">Role para explorar</span>
             <div className="scroll-mouse">
@@ -37,7 +40,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="snap-block is-left home-impact">
+      <section className="snap-block is-left home-impact" id="solucoes">
         <div className="container snap-grid">
           <div className="snap-copy">
             <p className="section-label">No mercado atual</p>
@@ -72,7 +75,7 @@ export function HomePage() {
         <StackCloud />
       </section>
 
-      <section className="snap-block is-left process-section">
+      <section className="snap-block is-left process-section" id="processo">
         <div className="container snap-grid process-snap-grid">
           <div className="snap-copy">
             <p className="section-label">Como a gente trabalha</p>
@@ -108,7 +111,7 @@ export function HomePage() {
         <SistemasEmProducao />
       </section>
 
-      <section className="snap-block is-center promise-section">
+      <section className="snap-block is-center promise-section" id="contato">
         <div className="container promise-wrap">
           <div className="promise-stage">
             <NeonGradientCard className="promise-neon-card" borderRadius={34}>
@@ -140,7 +143,7 @@ export function HomePage() {
                 <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">
                   Agendar diagnóstico
                 </RainbowButton>
-                <Link className="btn btn-secondary" to="/solucoes">Ver soluções</Link>
+                <a className="btn btn-secondary" href="#solucoes">Ver soluções</a>
               </div>
               <p className="promise-microcopy" data-reveal>
                 Uma conversa objetiva para entender onde sua marca está perdendo atenção, clareza ou oportunidade.

@@ -178,7 +178,7 @@
   display: inline-block;
   overflow: hidden;
   padding-bottom: 0.15em;  /* reserva espaço p/ descendentes (g, p, j, y, q) */
-  color: var(--text-muted-soft);
+  color: rgba(248, 248, 248, .24);
   --reveal-delay: 0ms;
 }
 

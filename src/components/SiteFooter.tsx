@@ -1,22 +1,21 @@
-import { Link } from "react-router-dom";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import { SocialIconButton } from "./SocialIconButton";
 
 export function SiteFooter() {
   return (
-    <footer className="footer" id="contato">
+    <footer className="footer">
       <div className="footer-left">
-        <Link to="/" aria-label="Ir para o início" className="footer-logo-link">
+        <a href="#hero" aria-label="Ir para o início" className="footer-logo-link">
           <img src={`${import.meta.env.BASE_URL}logo-keycap.webp`} alt="Prompty" className="footer-logo" />
-        </Link>
+        </a>
         <p className="footer-tagline">Assessoria de posicionamento, design e automação.</p>
       </div>
 
       <div className="footer-nav-links">
-        <Link to="/solucoes">Soluções</Link>
-        <Link to="/investimento">Investimento</Link>
-        <Link to="/contato">Contato</Link>
+        <a href="#solucoes">Soluções</a>
+        <a href="#processo">Processo</a>
+        <a href="#contato">Contato</a>
       </div>
 
       <div className="footer-right">

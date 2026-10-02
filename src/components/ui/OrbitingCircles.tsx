@@ -3,6 +3,7 @@ import clsx from "clsx";
 export interface OrbitingCirclesProps {
   className?: string;
   children?: React.ReactNode;
+  style?: React.CSSProperties;
   reverse?: boolean;
   duration?: number;
   delay?: number;
@@ -13,6 +14,7 @@ export interface OrbitingCirclesProps {
 export function OrbitingCircles({
   className,
   children,
+  style,
   reverse,
   duration = 20,
   delay = 10,
@@ -42,6 +44,7 @@ export function OrbitingCircles({
             "--duration": duration,
             "--radius": radius,
             "--delay": -delay,
+            ...style,
           } as React.CSSProperties
         }
         className={clsx(
