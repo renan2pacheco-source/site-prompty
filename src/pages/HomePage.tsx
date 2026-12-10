@@ -1,103 +1,169 @@
-import { priceFactors, services, steps, WHATSAPP_LABEL, WHATSAPP_URL } from "../content";
+import { BeforeAfterSection } from "../components/BeforeAfterSection";
+import MagicBento from "../components/MagicBento";
+import { NeonGradientCard } from "../components/NeonGradientCard";
+import { ProcessTimeline } from "../components/ProcessTimeline";
+import { RainbowButton } from "../components/RainbowButton";
+import { SistemasEmProducao } from "../components/SistemasEmProducao";
+import { StackCloud } from "../components/StackCloud";
+import { TextAnimate } from "../components/TextAnimate";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 const BASE = import.meta.env.BASE_URL;
+
+const process = [
+  ["01", "Contato", "Você chama no WhatsApp e explica o problema."],
+  ["02", "Análise", "Eu avalio o caso e informo o que precisa ser feito."],
+  ["03", "Orçamento", "Valor e condições passados antes do início do serviço."],
+  ["04", "Entrega", "Serviço concluído e testado, presencial ou remotamente."],
+] as const;
 
 export function HomePage() {
   useDocumentTitle("Prompty — Suporte técnico em informática");
 
   return (
-    <div className="suporte-page">
-      <section className="suporte-hero" id="hero">
-        <div className="container">
-          <img
-            src={`${BASE}logo-prompty-seria-branca.png`}
-            alt="Prompty"
-            className="suporte-hero-logo"
-          />
-          <p className="suporte-kicker">Suporte técnico em informática</p>
-          <h1>Seu computador funcionando de novo.</h1>
-          <p className="suporte-lead">
-            Formatação, upgrade, remoção de vírus e suporte remoto.
-            Atendimento pelo WhatsApp.
-          </p>
-          <div className="suporte-actions">
-            <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+    <div className="page-snap">
+      <section className="hero hero-fade" id="hero">
+        <p className="hero-kicker">suporte técnico em informática</p>
+        <div className="container hero-content hero-centered">
+          <div className="hero-logo-hero">
+            <img src={`${BASE}logo-prompty-seria-branca.png`} alt="Prompty" />
+          </div>
+          <div className="hero-actions hero-actions--brand">
+            <RainbowButton href="https://wa.me/5569992114236?text=Ol%C3%A1!%20Preciso%20de%20suporte%20t%C3%A9cnico." target="_blank" rel="noopener noreferrer">
               Chamar no WhatsApp
-            </a>
-            <a className="btn btn-secondary" href="#solucoes">Ver serviços</a>
+            </RainbowButton>
+          </div>
+          <div className="hero-scroll-indicator">
+            <span className="scroll-text">Role para explorar</span>
+            <div className="scroll-mouse">
+              <div className="scroll-wheel" />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="suporte-section" id="solucoes">
+      <section className="snap-block is-left home-impact" id="solucoes">
+        <div className="container snap-grid">
+          <div className="snap-copy">
+            <p className="section-label">Suporte técnico</p>
+            <TextAnimate
+              as="h2"
+              by="word"
+              animation="fadeIn"
+              delay={0}
+              duration={0.35}
+              startOnView
+              className="snap-title"
+            >
+              {`Seu computador funcionando de novo.`}
+            </TextAnimate>
+          </div>
+          <TextAnimate
+            as="p"
+            by="word"
+            animation="fadeIn"
+            delay={0.3}
+            duration={0.35}
+            startOnView
+            className="snap-aside"
+            highlightWords={["WhatsApp", "testada"]}
+          >
+            {`Formatação, upgrade, remoção de vírus e suporte remoto. Atendimento pelo WhatsApp, do primeiro contato à entrega testada.`}
+          </TextAnimate>
+        </div>
+      </section>
+
+      <section className="snap-block is-center stack-cloud-section">
+        <StackCloud />
+      </section>
+
+      <section className="snap-block is-center" id="servicos">
         <div className="container">
-          <p className="suporte-kicker">Serviços</p>
-          <h2>Tudo o que o seu computador precisa</h2>
-          <div className="suporte-grid">
-            {services.map(([number, title, description]) => (
-              <article className="suporte-card" key={title} data-reveal>
-                <span className="suporte-card-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </article>
-            ))}
-          </div>
+          <p className="section-label">Serviços</p>
+          <MagicBento />
         </div>
       </section>
 
-      <section className="suporte-section suporte-section--alt" id="processo">
+      <section className="snap-block is-left process-section" id="processo">
+        <div className="container snap-grid process-snap-grid">
+          <div className="snap-copy">
+            <p className="section-label">Como funciona</p>
+            <TextAnimate
+              as="h2"
+              by="word"
+              animation="fadeIn"
+              delay={0}
+              duration={0.35}
+              startOnView
+              className="snap-title"
+            >
+              {`Como funciona o atendimento.`}
+            </TextAnimate>
+            <TextAnimate
+              as="p"
+              by="word"
+              animation="fadeIn"
+              delay={0.3}
+              duration={0.35}
+              startOnView
+              className="snap-aside"
+              highlightWords={["direto", "perdidas"]}
+            >
+              {`Simples, direto e sem etapas perdidas. Você explica o problema, recebe o orçamento e aprova antes do serviço começar.`}
+            </TextAnimate>
+          </div>
+          <ProcessTimeline steps={process} />
+        </div>
+      </section>
+
+      <section className="snap-block is-center">
         <div className="container">
-          <p className="suporte-kicker">Como funciona</p>
-          <h2>Simples e direto</h2>
-          <ol className="suporte-steps">
-            {steps.map(([number, title, description]) => (
-              <li key={title} data-reveal>
-                <span className="suporte-card-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="suporte-remote" data-reveal>
-            <h3>Resolução à distância</h3>
-            <p>
-              Muitos problemas se resolvem por acesso remoto, com você acompanhando.
-              Você resolve de casa, sem levar o computador a lugar nenhum.
-            </p>
-          </div>
+          <BeforeAfterSection />
         </div>
       </section>
 
-      <section className="suporte-section" id="investimento">
-        <div className="container suporte-narrow">
-          <p className="suporte-kicker">Investimento</p>
-          <h2>Quanto custa o serviço</h2>
-          <p className="suporte-lead">
-            Cada caso tem um valor. Cada computador pede um trabalho diferente.
-            Você recebe o orçamento antes do serviço começar.
-          </p>
-          <p className="suporte-factors-title">O valor depende de:</p>
-          <ul className="suporte-factors">
-            {priceFactors.map((factor) => (
-              <li key={factor}>{factor}</li>
-            ))}
-          </ul>
-        </div>
+      <section className="snap-block is-center production-section">
+        <SistemasEmProducao />
       </section>
 
-      <section className="suporte-section suporte-section--alt" id="contato">
-        <div className="container suporte-narrow suporte-contact">
-          <p className="suporte-kicker">Contato</p>
-          <h2>Fale comigo agora</h2>
-          <p className="suporte-lead">
-            Descreva o que está acontecendo com o seu computador.
-            Eu respondo com o diagnóstico e o orçamento.
-          </p>
-          <div className="suporte-actions">
-            <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              Chamar no WhatsApp: {WHATSAPP_LABEL}
-            </a>
+      <section className="snap-block is-center promise-section" id="contato">
+        <div className="container promise-wrap">
+          <div className="promise-stage">
+            <NeonGradientCard className="promise-neon-card" borderRadius={34}>
+              <p className="section-label">Contato</p>
+              <TextAnimate
+                as="h2"
+                by="word"
+                animation="fadeIn"
+                delay={0}
+                duration={0.35}
+                startOnView
+                className="snap-title"
+              >
+                {`Fale com a Prompty.`}
+              </TextAnimate>
+              <TextAnimate
+                as="p"
+                by="word"
+                animation="fadeIn"
+                delay={0.3}
+                duration={0.35}
+                startOnView
+                className="snap-aside"
+                highlightWords={["WhatsApp", "computador"]}
+              >
+                {`Chame no WhatsApp e conte o que está acontecendo com o seu computador.`}
+              </TextAnimate>
+              <div className="hero-actions">
+                <RainbowButton href="https://wa.me/5569992114236?text=Ol%C3%A1!%20Preciso%20de%20suporte%20t%C3%A9cnico." target="_blank" rel="noopener noreferrer">
+                  Chamar no WhatsApp
+                </RainbowButton>
+                <a className="btn btn-secondary" href="#servicos">Ver serviços</a>
+              </div>
+              <p className="promise-microcopy" data-reveal>
+                WhatsApp (69) 99211-4236. Formatação, upgrade, vírus, otimização, sites e suporte remoto.
+              </p>
+            </NeonGradientCard>
           </div>
         </div>
       </section>

@@ -8,22 +8,22 @@ export function StackCloud() {
     <div className="stack-cloud" data-reveal>
       <div className="stack-cloud-text">
         <h2 className="stack-cloud-line stack-cloud-line--regular">
-          Criamos, hospedamos sites,
+          Computador lento
         </h2>
         <h2 className="stack-cloud-line stack-cloud-line--strong">
-          Agentes de IA
+          Formatação e limpeza
         </h2>
         <h2 className="stack-cloud-line stack-cloud-line--regular">
-          especializados no seu
+          Vírus e arquivos em risco
         </h2>
         <h2 className="stack-cloud-line stack-cloud-line--strong">
-          negócio.
+          Backup e proteção
         </h2>
         <h2 className="stack-cloud-line stack-cloud-line--regular">
-          Vantagem competitiva
+          Peças que pedem troca
         </h2>
         <h2 className="stack-cloud-line stack-cloud-line--strong">
-          no mercado.
+          SSD e mais memória
         </h2>
       </div>
     </div>

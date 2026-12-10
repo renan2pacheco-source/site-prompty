@@ -3,28 +3,28 @@ import { TextReveal } from "./TextReveal";
 
 const transformations = [
   {
-    before: "Site genérico",
-    after: "Site premium",
-    beforeHint: "parece template, igual a todos",
-    afterHint: "único, memorável, com presença de marca",
+    before: "Computador lento",
+    after: "Computador otimizado",
+    beforeHint: "travando para abrir programas",
+    afterHint: "respondendo no ritmo normal",
   },
   {
-    before: "Instagram amador",
-    after: "Instagram curado",
-    beforeHint: "posts soltos, sem linha editorial",
-    afterHint: "atrai o cliente certo antes da conversa",
+    before: "Sistema com vírus",
+    after: "Sistema limpo",
+    beforeHint: "ameaças e arquivos em risco",
+    afterHint: "limpeza feita e backup guardado",
   },
   {
-    before: "Captação passiva",
-    after: "Captação ativa",
-    beforeHint: "espera o cliente chegar",
-    afterHint: "atrai, filtra e qualifica leads",
+    before: "HD cheio e antigo",
+    after: "SSD instalado",
+    beforeHint: "inicialização demorada",
+    afterHint: "peça certa instalada e testada",
   },
   {
-    before: "Decisão lenta",
-    after: "Decisão rápida",
-    beforeHint: "lead demora semanas",
-    afterHint: "cliente decide em dias",
+    before: "Problema sem solução",
+    after: "Suporte remoto",
+    beforeHint: "você parado esperando",
+    afterHint: "resolução à distância, acompanhando tudo",
   },
 ] as const;
 
@@ -32,9 +32,9 @@ export function BeforeAfterSection() {
   return (
     <div className="before-after-wrap">
       <header className="before-after-header" data-reveal>
-        <p className="section-label">A transformação</p>
+        <p className="section-label">Antes e depois</p>
         <TextReveal>
-          Como o cliente te vê. Como ele deveria te ver.
+          O problema. O computador funcionando de novo.
         </TextReveal>
       </header>
 

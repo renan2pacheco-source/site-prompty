@@ -6,9 +6,9 @@ import './MagicBento.css';
 import DescriptionRoundedIcon from "@mui/icons-material/DescriptionRounded";
 import SyncRoundedIcon from "@mui/icons-material/SyncRounded";
 import LanguageRoundedIcon from "@mui/icons-material/LanguageRounded";
-import PsychologyRoundedIcon from "@mui/icons-material/PsychologyRounded";
+import ComputerRoundedIcon from "@mui/icons-material/ComputerRounded";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
+import StorageRoundedIcon from "@mui/icons-material/StorageRounded";
 
 const DEFAULT_PARTICLE_COUNT = 10;
 const DEFAULT_SPOTLIGHT_RADIUS = 280;
@@ -471,10 +471,10 @@ const SincroniaBackground: React.FC = () => {
           className="sincronia-flow-line-active"
         />
 
-        <text x="70" y="96" textAnchor="middle" className="sincronia-svg-label">1. SITE</text>
-        <text x="200" y="10" textAnchor="middle" className="sincronia-svg-label">2. IA TRIAGEM</text>
+        <text x="70" y="96" textAnchor="middle" className="sincronia-svg-label">1. FORMATAÇÃO</text>
+        <text x="200" y="10" textAnchor="middle" className="sincronia-svg-label">2. OTIMIZAÇÃO</text>
         <text x="330" y="96" textAnchor="middle" className="sincronia-svg-label">3. WHATSAPP</text>
-        <text x="200" y="126" textAnchor="middle" className="sincronia-svg-label">4. CRM</text>
+        <text x="200" y="126" textAnchor="middle" className="sincronia-svg-label">4. SSD + MEMÓRIA</text>
 
         {/* Nodes using foreignObject for HTML components */}
         <foreignObject x="40" y="35" width="60" height="60">
@@ -489,7 +489,7 @@ const SincroniaBackground: React.FC = () => {
           <div className="sincronia-node-wrapper">
             <div className="sincronia-node-pulse animate-delay-1" />
             <div className="sincronia-node-circle">
-              <PsychologyRoundedIcon className="sincronia-node-icon" />
+              <ComputerRoundedIcon className="sincronia-node-icon" />
             </div>
           </div>
         </foreignObject>
@@ -505,7 +505,7 @@ const SincroniaBackground: React.FC = () => {
           <div className="sincronia-node-wrapper">
             <div className="sincronia-node-pulse animate-delay-3" />
             <div className="sincronia-node-circle">
-              <TrendingUpRoundedIcon className="sincronia-node-icon" />
+              <StorageRoundedIcon className="sincronia-node-icon" />
             </div>
           </div>
         </foreignObject>
@@ -671,14 +671,14 @@ const MagicBento: React.FC<MagicBentoProps> = ({
       <div className="bento-grid-custom" ref={gridRef}>
         {/* Card 1: Sincronização em Sincronia (col-span-2) */}
         <BentoCard
-          name="Tudo em Sincronia"
-          description="Assumimos a camada digital integrando seu site, triagem por IA, WhatsApp e CRM de vendas em um fluxo contínuo."
+          name="Suporte completo"
+          description="Formatação, instalação de programas, otimização, upgrade de SSD e memória, backup e remoção de vírus."
           className={cn("bento-col-2 bento-row-1", baseClassName)}
           style={cardStyle}
           background={<SincroniaBackground />}
           Icon={SyncRoundedIcon}
-          href={`${import.meta.env.BASE_URL}solucoes`}
-          cta="Ver fluxos ativos"
+          href="https://wa.me/5569992114236?text=Ol%C3%A1!%20Preciso%20de%20suporte%20t%C3%A9cnico."
+          cta="Pedir suporte"
           disableAnimations={shouldDisableAnimations}
           particleCount={particleCount}
           glowColor={glowColor}
@@ -689,14 +689,14 @@ const MagicBento: React.FC<MagicBentoProps> = ({
 
         {/* Card 2: Zero Papel (col-span-1) */}
         <BentoCard
-          name="Operação Zero Papel"
-          description="Substitua fichas, relatórios e processos físicos por fluxos digitais e automáticos."
+          name="Suporte remoto"
+          description="Resolução à distância, com você acompanhando tudo pela tela."
           className={cn("bento-col-1 bento-row-1", baseClassName)}
           style={cardStyle}
           background={<ZeroPapelBackground />}
           Icon={DescriptionRoundedIcon}
-          href={`${import.meta.env.BASE_URL}solucoes`}
-          cta="Eliminar papel"
+          href="https://wa.me/5569992114236?text=Ol%C3%A1!%20Preciso%20de%20suporte%20t%C3%A9cnico."
+          cta="Chamar no WhatsApp"
           disableAnimations={shouldDisableAnimations}
           particleCount={particleCount}
           glowColor={glowColor}

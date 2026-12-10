@@ -1,24 +1,27 @@
-import { WHATSAPP_LABEL, WHATSAPP_URL } from "../content";
+import { TextAnimate } from "../components/TextAnimate";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 export function ContatoPage() {
   useDocumentTitle("Contato — Prompty Suporte Técnico");
 
   return (
-    <div className="container suporte-page suporte-inner suporte-narrow">
-      <section data-reveal>
-        <p className="suporte-kicker">Contato</p>
-        <h1>Fale comigo agora</h1>
-        <p className="suporte-lead">
-          Descreva o que está acontecendo com o seu computador.
-          Eu respondo com o diagnóstico e o orçamento.
-        </p>
+    <div className="container page-shell">
+      <section className="page-hero contact-hero" data-reveal>
+        <p className="section-label">Contato</p>
+        <h1>Fale com a <span className="destaque">Prompty</span> e conte o problema do seu computador.</h1>
+        <TextAnimate as="p" by="word" animation="fadeIn" delay={0.4} duration={0.35} highlightWords={["WhatsApp", "orçamento"]}>
+          {`Chame no WhatsApp, explique o que está acontecendo e receba o orçamento antes do serviço começar.`}
+        </TextAnimate>
+        <div className="hero-actions">
+          <a className="btn btn-primary" href="https://wa.me/5569992114236?text=Ol%C3%A1!%20Preciso%20de%20suporte%20t%C3%A9cnico." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+          <a className="btn btn-secondary" href="mailto:renan20305@gmail.com">Enviar email</a>
+        </div>
       </section>
-      <div className="suporte-actions">
-        <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-          Chamar no WhatsApp: {WHATSAPP_LABEL}
-        </a>
-      </div>
+      <section className="contact-grid" data-reveal>
+        <a className="liquid-glass" href="mailto:renan20305@gmail.com">renan20305@gmail.com</a>
+        <a className="liquid-glass" href="https://instagram.com/prompty" target="_blank" rel="noopener noreferrer">@prompty</a>
+        <a className="liquid-glass" href="tel:+5569992114236">+55 (69) 99211-4236</a>
+      </section>
     </div>
   );
 }
