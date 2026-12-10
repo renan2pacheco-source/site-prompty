@@ -3,7 +3,7 @@
 ## Stack
 **Servidor pessoal (HP ProLiant)** via **rsync** manual ou automatizado.
 
-- **URL oficial**: `https://renan.tail2cc117.ts.net/site-prompty/`
+- **URL oficial**: `https://hp.tail2cc117.ts.net/site-prompty/`
 - **Tunnel**: Tailscale Funnel → `localhost:443` (nginx) → `/var/www/html/site-prompty/`
 - **HP**: `100.69.104.48` (renan)
 
@@ -31,9 +31,9 @@ O nginx do HP (config em `/etc/nginx/sites-enabled/fokus-tailscale`) já tem o
 
 ## Verificação pós-deploy
 ```bash
-curl -sI https://renan.tail2cc117.ts.net/site-prompty/ | head -3
-curl -s https://renan.tail2cc117.ts.net/site-prompty/ | grep -c "Instrument+Serif"
-# Deve ser 1 (presença da fonte nova no HTML)
+curl -sI https://hp.tail2cc117.ts.net/site-prompty/ | head -3
+curl -s https://hp.tail2cc117.ts.net/site-prompty/ | grep -c "Suporte técnico"
+# Deve ser >= 1 (presença do novo foco no HTML)
 ```
 
 ## Migrar de volta para GitHub Pages (se precisar)

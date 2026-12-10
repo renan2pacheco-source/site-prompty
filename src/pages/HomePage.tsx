@@ -1,154 +1,103 @@
-import { NeonGradientCard } from "../components/NeonGradientCard";
-import { ProcessTimeline } from "../components/ProcessTimeline";
-import { RainbowButton } from "../components/RainbowButton";
-import { SistemasEmProducao } from "../components/SistemasEmProducao";
-import { StackCloud } from "../components/StackCloud";
-import { TextAnimate } from "../components/TextAnimate";
+import { priceFactors, services, steps, WHATSAPP_LABEL, WHATSAPP_URL } from "../content";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 
 const BASE = import.meta.env.BASE_URL;
 
-const process = [
-  ["01", "Imersão", "Entramos no seu contexto: oferta, cliente, percepção atual e o que precisa ser comunicado."],
-  ["02", "Arquitetura", "Organizamos mensagem, jornada e pontos de conversa antes de desenhar qualquer tela."],
-  ["03", "Construção", "Construímos a presença premium com você do lado, validando o que faz sentido."],
-  ["04", "Operação", "Acompanhamos a operação ao vivo e ajustamos o que precisa para ela continuar funcionando."],
-] as const;
-
 export function HomePage() {
-  useDocumentTitle("Prompty — Construímos a base para sua empresa ter autoridade no digital");
+  useDocumentTitle("Prompty — Suporte técnico em informática");
 
   return (
-    <div className="page-snap">
-      <section className="hero hero-fade" id="hero">
-        <p className="hero-kicker">assessoria de tecnologia, marketing e IA</p>
-        <div className="container hero-content hero-centered">
-          <div className="hero-logo-hero">
-            <img src={`${BASE}logo-keycap.webp`} alt="Prompty" />
-          </div>
-          <div className="hero-actions hero-actions--brand">
-            <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">
-              Falar no WhatsApp
-            </RainbowButton>
-          </div>
-          <div className="hero-scroll-indicator">
-            <span className="scroll-text">Role para explorar</span>
-            <div className="scroll-mouse">
-              <div className="scroll-wheel" />
-            </div>
+    <div className="suporte-page">
+      <section className="suporte-hero" id="hero">
+        <div className="container">
+          <img
+            src={`${BASE}logo-prompty-seria-branca.png`}
+            alt="Prompty"
+            className="suporte-hero-logo"
+          />
+          <p className="suporte-kicker">Suporte técnico em informática</p>
+          <h1>Seu computador funcionando de novo.</h1>
+          <p className="suporte-lead">
+            Formatação, upgrade, remoção de vírus e suporte remoto.
+            Atendimento pelo WhatsApp.
+          </p>
+          <div className="suporte-actions">
+            <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Chamar no WhatsApp
+            </a>
+            <a className="btn btn-secondary" href="#solucoes">Ver serviços</a>
           </div>
         </div>
       </section>
 
-      <section className="snap-block is-left home-impact" id="solucoes">
-        <div className="container snap-grid">
-          <div className="snap-copy">
-            <p className="section-label">No mercado atual</p>
-            <TextAnimate
-              as="h2"
-              by="word"
-              animation="fadeIn"
-              delay={0}
-              duration={0.35}
-              startOnView
-              className="snap-title"
-            >
-              {`Em um mercado competitivo, quem domina a atenção do espectador sai na frente.`}
-            </TextAnimate>
+      <section className="suporte-section" id="solucoes">
+        <div className="container">
+          <p className="suporte-kicker">Serviços</p>
+          <h2>Tudo o que o seu computador precisa</h2>
+          <div className="suporte-grid">
+            {services.map(([number, title, description]) => (
+              <article className="suporte-card" key={title} data-reveal>
+                <span className="suporte-card-number">{number}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
           </div>
-          <TextAnimate
-            as="p"
-            by="word"
-            animation="fadeIn"
-            delay={0.3}
-            duration={0.35}
-            startOnView
-            className="snap-aside"
-            highlightWords={["confiança", "começa"]}
-          >
-            {`Antes de comparar preço, o cliente compara confiança. Se a marca não mostra isso nos primeiros segundos, a conversa nem começa.`}
-          </TextAnimate>
         </div>
       </section>
 
-      <section className="snap-block is-center stack-cloud-section">
-        <StackCloud />
-      </section>
-
-      <section className="snap-block is-left process-section" id="processo">
-        <div className="container snap-grid process-snap-grid">
-          <div className="snap-copy">
-            <p className="section-label">Como a gente trabalha</p>
-            <TextAnimate
-              as="h2"
-              by="word"
-              animation="fadeIn"
-              delay={0}
-              duration={0.35}
-              startOnView
-              className="snap-title"
-            >
-              {`Imersão antes de tudo. Construção junto com você. Operação que continua depois.`}
-            </TextAnimate>
-            <TextAnimate
-              as="p"
-              by="word"
-              animation="fadeIn"
-              delay={0.3}
-              duration={0.35}
-              startOnView
-              className="snap-aside"
-              highlightWords={["Imersão", "Construção", "Operação"]}
-            >
-              {`Um processo enxuto onde entramos no seu contexto, montamos a estrutura com você do lado e ficamos acompanhando para ajustar o que precisa.`}
-            </TextAnimate>
+      <section className="suporte-section suporte-section--alt" id="processo">
+        <div className="container">
+          <p className="suporte-kicker">Como funciona</p>
+          <h2>Simples e direto</h2>
+          <ol className="suporte-steps">
+            {steps.map(([number, title, description]) => (
+              <li key={title} data-reveal>
+                <span className="suporte-card-number">{number}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="suporte-remote" data-reveal>
+            <h3>Resolução à distância</h3>
+            <p>
+              Muitos problemas se resolvem por acesso remoto, com você acompanhando.
+              Você resolve de casa, sem levar o computador a lugar nenhum.
+            </p>
           </div>
-          <ProcessTimeline steps={process} />
         </div>
       </section>
 
-      <section className="snap-block is-center production-section">
-        <SistemasEmProducao />
+      <section className="suporte-section" id="investimento">
+        <div className="container suporte-narrow">
+          <p className="suporte-kicker">Investimento</p>
+          <h2>Quanto custa o serviço</h2>
+          <p className="suporte-lead">
+            Cada caso tem um valor. Cada computador pede um trabalho diferente.
+            Você recebe o orçamento antes do serviço começar.
+          </p>
+          <p className="suporte-factors-title">O valor depende de:</p>
+          <ul className="suporte-factors">
+            {priceFactors.map((factor) => (
+              <li key={factor}>{factor}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section className="snap-block is-center promise-section" id="contato">
-        <div className="container promise-wrap">
-          <div className="promise-stage">
-            <NeonGradientCard className="promise-neon-card" borderRadius={34}>
-              <p className="section-label">Próximo passo</p>
-              <TextAnimate
-                as="h2"
-                by="word"
-                animation="fadeIn"
-                delay={0}
-                duration={0.35}
-                startOnView
-                className="snap-title"
-              >
-                {`Se a sua marca já é boa, ela precisa parecer impossível de ignorar.`}
-              </TextAnimate>
-              <TextAnimate
-                as="p"
-                by="word"
-                animation="fadeIn"
-                delay={0.3}
-                duration={0.35}
-                startOnView
-                className="snap-aside"
-                highlightWords={["presença", "operação", "valor"]}
-              >
-                {`A Prompty entra para organizar presença, design e operação digital. Você continua no que sabe fazer melhor: entregar valor ao cliente.`}
-              </TextAnimate>
-              <div className="hero-actions">
-                <RainbowButton href="https://wa.me/5569992114236" target="_blank" rel="noopener noreferrer">
-                  Agendar diagnóstico
-                </RainbowButton>
-                <a className="btn btn-secondary" href="#solucoes">Ver soluções</a>
-              </div>
-              <p className="promise-microcopy" data-reveal>
-                Uma conversa objetiva para entender onde sua marca está perdendo atenção, clareza ou oportunidade.
-              </p>
-            </NeonGradientCard>
+      <section className="suporte-section suporte-section--alt" id="contato">
+        <div className="container suporte-narrow suporte-contact">
+          <p className="suporte-kicker">Contato</p>
+          <h2>Fale comigo agora</h2>
+          <p className="suporte-lead">
+            Descreva o que está acontecendo com o seu computador.
+            Eu respondo com o diagnóstico e o orçamento.
+          </p>
+          <div className="suporte-actions">
+            <a className="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              Chamar no WhatsApp: {WHATSAPP_LABEL}
+            </a>
           </div>
         </div>
       </section>

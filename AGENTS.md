@@ -32,6 +32,6 @@ codigo/
 - **Deploy via rsync para o HP** (100.69.104.48) — ver `DEPLOY.md`
 - **Único remote**: `origin → renan2pacheco-source/site-prompty.git` (código)
 - **`base` no vite.config.ts**: `/site-prompty/` — NUNCA mude
-- **URL final**: `https://renan.tail2cc117.ts.net/site-prompty/`
+- **URL final**: `https://hp.tail2cc117.ts.net/site-prompty/`
 - **NUNCA use GitHub Pages** — não faça push em gh-pages, não reative o workflow antigo
 - **DEPLOY.md** no projeto tem todos os detalhes

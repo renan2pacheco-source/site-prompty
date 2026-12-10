@@ -6,28 +6,27 @@ brand
 
 ## Users
 
-Empreendedores, prestadores de serviço premium e marcas em crescimento que precisam vender confiança antes da primeira conversa comercial.
+Pessoas e pequenos negócios com computador lento, com vírus, precisando de formatação, upgrade, instalação de programas, backup, suporte remoto ou um site simples.
 
 ## Product Purpose
 
-Apresentar a Prompty como parceira de posicionamento, design e automação para transformar presença digital em autoridade percebida, desejo e conversas qualificadas.
+Apresentar a Prompty como suporte técnico em informática e levar o visitante ao contato pelo WhatsApp (69) 99211-4236.
 
 ## Brand Personality
 
-Precisa, magnética e premium. A marca deve parecer segura, sofisticada e tecnicamente capaz sem virar um template genérico de agência.
+Séria, direta e minimalista. Preto e branco, logo com fonte reta e keycap mantido.
 
 ## Anti-references
 
-Não deve parecer site de agência genérica com grids infinitos de cards, promessas vazias, métricas inventadas, visual SaaS comum ou cores quentes artificiais. Sem provas falsas enquanto os resultados reais ainda serão adicionados.
+Sem visual de agência premium, gradientes, glow, pricing inventado, métricas inventadas ou promessas sem comprovação.
 
 ## Design Principles
 
-- Uma ideia forte por dobra: menos elementos, mais intenção.
-- Percepção antes de explicação: o visual precisa demonstrar valor antes do texto detalhar.
-- Frio, luminoso e premium: violeta, ciano e azul-violeta como assinatura digital.
-- Conversão sem desespero: CTAs claros, movimento suave e copy direta.
-- Provas reais entram depois; por enquanto, autoridade vem de clareza, estrutura e acabamento.
+- Clareza primeiro: serviço, como funciona e contato visíveis sem esforço.
+- Preto e branco, linhas retas e respiro.
+- Copy curta, direta e afirmativa.
+- CTA principal sempre para o WhatsApp.
 
 ## Accessibility & Inclusion
 
-Buscar contraste legível em fundo escuro, navegação sem depender apenas de animação e respeito a `prefers-reduced-motion` para reduzir efeitos contínuos.
+Contraste legível em fundo preto, foco de teclado visível, alvos de toque confortáveis e respeito a `prefers-reduced-motion`.
